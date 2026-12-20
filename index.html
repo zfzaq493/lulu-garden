@@ -6,7 +6,7 @@ https://polyhaven.com/a/brown_mud
 https://polyhaven.com/a/leafy_grass
 https://polyhaven.com/a/wood_table_001
 https://polyhaven.com/a/bark_brown_01 -->
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>噜噜和噜妹 · 柿子小院</title>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>露露之家 · 归家十五日</title>
 <style>
 *{box-sizing:border-box;user-select:none}body{margin:0;overflow:hidden;font:600 15px "Microsoft Yahei UI","Microsoft Yahei",sans-serif;background:#a5d6e0;color:#41392d;--green:#305747;--paper:#fff9e6;--ink:#463c2b}button{cursor:pointer;border:none;color:inherit;font:inherit;transition:.16s;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;background:transparent}button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:active{transform:scale(.94)}button:focus{outline:none}svg{width:24px;height:24px;flex-shrink:0;vertical-align:middle}#world,#fx,#hud,#veil,#load{position:fixed;inset:0;width:100%;height:100%}#world{cursor:grab}#world:active{cursor:grabbing}#fx,#hud{pointer-events:none}#hud button,#hud .click{pointer-events:auto}
 #hud{background:linear-gradient(0deg,#24180241,transparent 17%),radial-gradient(ellipse at center,transparent 62%,#332c171a)}
@@ -47,7 +47,7 @@ h1{font-size:26px;margin:0 0 16px;color:var(--green)}h3{margin:12px 0 6px}p{font
 <div id="tips"><kbd>W A S D</kbd>移动 <kbd>Shift</kbd>奔跑 <kbd>E</kbd>互动 <kbd>拖动</kbd>转视角 <kbd>滚轮</kbd>缩放</div>
 <div id="tools"></div><div id="action" class="click" hidden></div><div id="toast"></div><div id="preview" hidden>完工预览<button id="resume">返回游戏 ×</button></div><div id="buildbar" hidden></div></div>
 <div id="veil" hidden><section class="sheet"><button id="close" class="round" data-icon="close"></button><div id="body"></div></section></div>
-<div id="load"><div>柿 子 小 院<small>正在唤醒山谷…</small></div></div>
+<div id="load"><div>露 露 之 家<small>正在唤醒山谷…</small></div></div>
 <script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -146,8 +146,7 @@ let c=new T.Color(0xffdf6c).lerp(new T.Color(0xf3a643),z>0?1-smoothStep(q,.27,.8
 outer.setAttribute('color',new T.Float32BufferAttribute(C,3));skinMesh(e,outer,0xffffff);fuse(e)
 }
 function eveningCap(h){
-blob(h,0xff9610,.071,.535,-.048,.181,.14,.17,0,28);
-blob(h,0x719530,.091,.68,-.053,.019,.065,.018,-.217,12)}
+persimmon(h,.071,.548,-.048)}
 function blush(g,h,i){
 for(let j=-1;j<2;j++){let arc=[];for(let k=0;k<6;k++){let x=i*(.493+.032*j+.023*(k/5-.5))*(g?.914:1),y=.028+.034*(k/5-.5)-.007*j;
 arc.push([x,y,facePoint(g,x,y)[2]+.003])}curve(h,0xf8a650,arc,.0057)}
@@ -234,19 +233,20 @@ v.applyMatrix4(mat);n.fromBufferAttribute(a,j).applyNormalMatrix(normal);
 P.push(v.x,v.y,v.z);N.push(n.x,n.y,n.z);C.push(col.r,col.g,col.b);G.push(m.userData.gloss||0)}
 for(let j of geo.index.array)I.push(base+j);g.remove(m)}
 let geo=new T.BufferGeometry();for(let [k,d] of [['position',P],['normal',N],['color',C],['gloss',G]])geo.setAttribute(k,new T.Float32BufferAttribute(d,k==='gloss'?1:3));geo.setIndex(I);let mesh=new T.Mesh(geo,softToy);g.add(mesh)}
-// The cheeks, forehead and projecting muzzle share the same skin, including the side profile.
+// One uninterrupted egg-shaped silhouette, with colour painted into the skin.
 function facePoint(g,x,y){
-let t=y/(g?.477:.529),r=max(0,1-abs(t)**(g?2.32:2.46))**.45;
-let w=(g?.594:.654)*r*(1-.18*t-.025*t*t),d=(g?.502:.54)*r*(1-.1*t);
-let u=hypot(x/(g?.541:.616),(y+(g?.169:.171))/(g?.307:.356));
-let s=sqrt(max(0,1-(x/max(.0001,w))**2)),snout=(g?  .195:.164)*(1-smoothStep(u,.315,1.113));
-return [w,d,s*d+snout*pow(s,.53),u]}
+ let t=y/(g?.477:.529),r=max(0,1-abs(t)**(g?2.36:2.46))**.45;
+ let w=(g?.594:.654)*r*(1-.18*t-.025*t*t),d=(g?.512:.561)*r*(1-.119*t);
+ let u=hypot(x/(g?.556:.635),(y+(g?.204:.19))/(g?.328:.363));
+ let s=sqrt(max(0,1-(x/max(.0001,w))**2));
+ return [w,d,s*d*(1+.11*(1-s*s)),u]
+}
 function faceGeo(g){
 let geo=shell((a,v)=>{let y=(g?.477:.529)*cos(pi*v),[w,d]=facePoint(g,0,y),x=w*sin(a);return [x,y,cos(a)>0?facePoint(g,x,y)[2]:d*cos(a)]},116,68);
 let p=geo.attributes.position,C=[];for(let j=0;j<p.count;j++){
-let x=p.getX(j),y=p.getY(j),z=p.getZ(j),u=facePoint(g,x,y)[3],blend=z>0?1-smoothStep(u,g?.94:.835,g?1.014:1.04):0;
+let x=p.getX(j),y=p.getY(j),z=p.getZ(j),u=facePoint(g,x,y)[3],blend=z>0?1-smoothStep(u,g?.73:.77,g?1.065:1.057):0;
 let skin=new T.Color(g?0xffdb62:0xffe65c).lerp(new T.Color(0xfff983),smoothStep(y,-.05,.48)*.84);
-let nose=new T.Color(g?0xec9e42:0xff9105).lerp(new T.Color(g?0xffbd64:0xffb91b),smoothStep(y,-.38,.22));
+let nose=new T.Color(g?0xff9b36:0xff9309).lerp(new T.Color(g?0xffc258:0xffbd2c),smoothStep(y,-.38,.22));
 let ao=(g?1-.395*smoothStep(y,.23,.391):1-.16*smoothStep(y,.46,.54)*max(0,1-abs(x)*3))*(1-.17*smoothStep(-y,.38,.55));
 C.push(...skin.lerp(nose,blend).multiplyScalar(ao).toArray())}
 geo.setAttribute('color',new T.Float32BufferAttribute(C,3));return geo}
@@ -256,22 +256,34 @@ let u=t*(1.51-.67*c-.093*c*c)-.23*t**3*Math.exp(-10*(c-.37)**2),s=sin(u);
 return [.633*s*k*sin(a),.521*cos(u)+.034+.032*cos(a*16)*edge-.015*edge,.543*c*s*k+.126*max(c,0)*s-.027*(1-max(c,0))]}
 function gathered(g,x,y,z,r,d,col,depth=.066){
 let m=skinMesh(g,shell((a,t)=>{let k=1+.136*t+.065*sin(a*15)*t;return [r*k*sin(a),-t*depth+.009*t*sin(15*a),d*k*cos(a)]},76,5),col,(x,y)=>.83-.22*y/depth);m.position.set(x,y,z)}
+function persimmon(h,x,y,z){
+ let o=group(h,x,y,z);
+ let f=skinMesh(o,shell((a,t)=>{let k=sin(pi*t)**.77*(1+.029*cos(a*4));return [.202*sin(a)*k,.135*cos(t*pi)-.018*Math.exp(-t*t*132),.194*cos(a)*k]},32,15),0xff881a,(x,y)=>.925+y*1.35);
+ for(let i=0;i<4;i++){let a=pi*.17+i*pi/2;let m=blob(o,0x679332,.083*sin(a),.114,.083*cos(a),.053,.019,.089,0,14);m.rotation.set(.287,a,0,'YXZ')}
+ blob(o,0x67812b,.004,.157,0,.017,.041,.016,-.159,12);fuse(o)
+}
 function bonnetHat(h){
 let geo=shell(bonnetAt,140,26);skinMesh(h,geo,creamF,(x,y,z)=>.84+.14*smoothStep(y,.15,.5)+.084*cos(20*atan2(x,z)));
 let hem=[];for(let j=0;j<=140;j++)hem.push(bonnetAt(j*tau/140,1));curve(h,0xffeee6,hem,.012)
-blob(h,0xffa338,0,.603,-.026,.196,.132,.187,0,32)
+persimmon(h,0,.605,-.026)
 let band=skinMesh(h,new T.TorusGeometry(.257,.034,10,44),0xffedbf);band.rotation.x=pi/2;band.position.set(0,.62,-.026);
 for(let i of [-1,1]){let m=skinMesh(h,lathe([[0,.095,0],[.037,.053,.022],[.044,.006,.029],[.03,-.05,.023],[0,-.099,0]],undefined,14,9),0x92be40,(x,y)=>.95+2.7*y);m.position.set(i*.066,.794,-.022);m.rotation.z=-i*.85}}
 function eyesFor(h,i,g){
-let x=i*(g?.237:.258),y=g?.182:.231,o=group(h,x,y,facePoint(g,x,y)[2]-.01);o.rotation.order='YXZ';o.rotation.y=i*(g?.382:.35);o.rotation.x=g?-.25:-.3;
+let x=i*(g?.237:.258),y=g?.182:.231,o=group(h,x,y,facePoint(g,x,y)[2]);
 o.scale.x=g?.92:1.06;
 blob(o,0x714931,0,.003,.002,.098,.091,.042,0,24);
 blob(o,0xfffcf6,0,0,.005,.097,.09,.044,0,26);
 blob(o,g?0x362023:0x4467a9,-i*.027,-.01,.03,.075,.08,.033,0,26,1);
 blob(o,0x08070b,-i*.035,-.011,.046,.059,.063,.029,0,26,1);
 blob(o,0xffffff,-i*.035+.026,.02,.067,.018,.016,.008,-.4,14,2);
-if(g)for(let k=0;k<2;k++)curve(o,0x563325,[[i*.084,.02+k*.025,.004],[i*.105,.023+k*.026,.002],[i*.124,.028+k*.032,-.004]],.0033);if(g)curve(h,0xc08c4b,[[i*.221,.313,.37],[i*.271,.323,.334],[i*.294,.31,.324]],.003);
-fuse(o);return o}
+if(g)for(let k=0;k<2;k++)curve(o,0x563325,[[i*.084,.02+k*.025,.004],[i*.105,.023+k*.026,.002],[i*.124,.028+k*.032,-.004]],.0033);if(g)curve(h,0xc08c4b,[[.207,.303],[.253,.313],[.286,.305]].map(([u,v])=>[i*u,v,facePoint(g,i*u,v)[2]+.003]),.003);
+fuse(o);
+let geo=o.children[0].geometry,p=geo.attributes.position;
+for(let j=0;j<p.count;j++){
+ let X=p.getX(j),Y=p.getY(j),Z=p.getZ(j);
+ p.setZ(j,facePoint(g,x+X,y+Y)[2]-o.position.z+.002+.355*Z)
+}
+geo.computeVertexNormals();return o}
 function hemPants(g){
 let geo=shell((a,t)=>{
 let u=sin(a),v=cos(a),d=abs(u),w=g?.469:.547;
@@ -286,11 +298,10 @@ function character(girl,summer){
 let g=girl,root=group(scene),body=group(root),head=group(body,0,g?1.382:1.462,0),eyes=[],lids=[],arms=[],legs=[];
 root.name=g?'噜妹':'噜噜';body.name='body';head.name='head';
 skinMesh(head,faceGeo(g),0xffffff);
-let mouth=[];for(let j=-12;j<=12;j++){let x=j/12*(g&&!summer?.087:.16),y=g&&!summer?-.331:-.3+.049*(j/12)**2;mouth.push([x,y,facePoint(g,x,y)[2]+.0035])}
-let lip=curve(head,g&&!summer?0xaf642e:0x53221a,mouth,g&&!summer?.0035:.0047);lip.castShadow=false;head.remove(lip);
+let mouth=[];for(let j=-12;j<=12;j++){let x=j/12*(g&&!summer?.087:.149),y=g&&!summer?-.307:-.253+.046*(j/12)**2;mouth.push([x,y,facePoint(g,x,y)[2]+.0035])}
+let lip=curve(head,g&&!summer?0xaf642e:0x6a2a19,mouth,g&&!summer?.0035:.0047);lip.castShadow=false;head.remove(lip);
 if(g&&summer){eveningCap(head);dressUp(head,body)}else if(g)bonnetHat(head);else{
-blob(head,0xffa40f,0,.593,-.046,.186,.139,.174,0,30);
-blob(head,0x8dbb30,.004,.727,-.048,.018,.063,.019,-.202,14)}
+persimmon(head,0,.598,-.046)}
 let shirt=lathe([[0,1.099,0],[.299,1.01,.26],[g?.402:.46,.903,.346],[g?.44:.495,.755,.398],[g?.46:.522,.607,g?.388:.419],[g?.45:.526,.51,.404],[0,.399,0]]);
 skinMesh(body,shirt,g&&!summer?pinkF:0xffe76c,(x,y,z)=>.98-.51*smoothStep(y,.647,.974)-.22*smoothStep(abs(x),.35,.49));
 let trousers=skinMesh(body,hemPants(g),g?pinkF:0xfb7b2c,(x,y,z)=>.84+.17*smoothStep(y,.22,.52)-.21*Math.exp(-((x/.139)**2))*(1-smoothStep(y,.26,.45)));
@@ -439,15 +450,16 @@ for(let j of [.32,1.44,2.51])box(door,bark,-i*.63,j,.09,1.31,.13,.076);lantern(g
 box(gate,bark,0,3.22,0,5,.45,1.3);roof(gate,0,3.56,0,5.6,2.69);batch(gate)
 tree(outer,-6.86,-5.27,1.54,true,1.28);block(-6.86,-5.27,.85,.85);shade(scene,-6.86,-5.27,5,4,.063)
 const wing=group(scene);house(wing,11.35,1.6,10,-pi/2);block(11.6,1.6,4.75,10);
-for(let [x,z,a] of [[-13,-15,.4],[-23,-19,0],[1,-28,.17],[11,-25,-.28],[-22,16,pi],[-32,15,pi],[34,21,pi],[32,-20,0]]){house(village,x,z,7.6,a,true);block(x,z,8,5.5)}
+for(let [x,z,a] of [[-14,-16,.14],[-23,-19,0],[1,-28,.17],[11,-25,-.28],[-22,16,pi],[-32,15,pi],[34,21,pi],[32,-20,0]]){house(village,x,z,7.6,a,true);block(x,z,8,5.5)}
 for(let i=0;i<125;i++){let a=i*2.4,r=rng(47,83),h=rng(6,13);rock(distant,pick([0x529995,0x519195,0x467c8c,0x81adb0]),r*sin(a),-3,r*cos(a),rng(7,17),h,13)}
 for(let i=0;i<32;i++){let a=rng(0,tau),r=rng(48,85),h=rng(12,26);for(let j=0;j<6;j++)ball(clouds,0xfff9dd,r*sin(a)+rng(-6,6),h+rng(-1,1),r*cos(a),rng(3,8),rng(1,2.8),4)}
 for(let i=0;i<110;i++){
 let x=rng(-45,45),z=rng(-45,45);
 if(abs(x)<13&&abs(z)<18||abs(x-21)<6||abs(z+12)<2||abs(x+20)<6&&abs(z+3)<10||abs(z-10)<2||abs(x-6)<2)continue;
+if((z< -3&&z> -22&&x> -11&&x<20)||(x>23&&z>-3&&z<19))continue;
 tree(x>20?east:flora,x,z,rng(.65,1.23),false,.5);bush(details,x,0,z,rng(.55,1.32))}
 for(let i=0;i<190;i++){
-let x=rng(-39,39),z=rng(-39,39);if(inside(x,z)||abs(x-21.5)<3.6||abs(z+12)<1.9||abs(z-10)<1.8)continue;
+let x=rng(-39,39),z=rng(-39,39);if((z< -3&&z> -22&&x> -11&&x<20)||(x>23&&z>-3&&z<19)||inside(x,z)||abs(x-21.5)<3.6||abs(z+12)<1.9||abs(z-10)<1.8)continue;
 if(i%6==0)bush(details,x,0,z,rng(.29,.92));else for(let j=0;j<3;j++)plant(details,x+rand(),z+rand(),rng(.2,.52),pick([0xffcc34,white,0xff995d,0xff9dbc]))}
 for(let i=0;i<155;i++){let z=rng(-43,43),x=rand()<.5?17.87:25.13;rock(outer,pick(grays),x,rng(-.32,0),z,rng(.21,.7),rng(.28,.65),rng(.26,.69));if(i%2)bush(outer,x-.3,0,z,.47)}
 const pathSkin=surface('brown_mud',4,.75,4.4,0xffdba8,.08)
@@ -504,7 +516,7 @@ for(let j=0;j<text.length;j++)f.fillText(text[j],vertical?40:(j+.5)*c.width/text
 let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
 let m=shape(gate,plane,new T.MeshLambertMaterial({map:t}),x,y,z,w,h,1);m.castShadow=false
 }
-plaque('柿子小院',0,3.178,.711,1.76,.387)
+plaque('露露之家',0,3.178,.711,1.76,.387)
 plaque('春风入户花千树',1.98,1.42,.621,.221,1.93,true)
 plaque('喜气盈门福满堂',-1.98,1.42,.621,.221,1.93,true)
 for(let dx of [-1,1]){
@@ -602,8 +614,8 @@ if(stage>=7&&[-5.3,-2.54].some(u=>hypot(x-u,z-.33)<.906))return false;
 if(x>17.61&&x<25.38&&min(abs(z-10),abs(z+12))>1.12)return false;
 for(let list of [blocks,gardenBlocks])for(let [u,v,w,d] of list)if(abs(x-u)<w+.54&&abs(z-v)<d+.54)return false;return true}
 function relocate(p,x,z){if(free(x,z)){p.set(x,.07,z);return}for(let r=.42;r<4;r+=.38)for(let i=0;i<16;i++){let X=x+cos(i*.393)*r,Z=z+sin(i*.393)*r;if(free(X,Z)){p.set(X,.07,Z);return}}p.set(0,.07,2)}
-function travel(x,z,view=.09){ride=false;auto=null;act=null;fishAt=0;relocate(pos(),x,z);relocate(other().root.position,x+1.85,z-.09);actors.forEach(a=>{a.angle=view;a.root.rotation.y=view});follow.copy(pos());yaw=view;pitch=.318;zoom=9.57;save()}
-function swap(){gesture=null;if(act||preview||paused)return;if(ride)leaveSwing();fishAt=0;auto=null;S.active=1-S.active;ding(2);player().hop=.42;pair();save()}
+function travel(x,z,view=.09){cancelDuet();gesture=null;ride=false;auto=null;act=null;fishAt=0;relocate(pos(),x,z);relocate(other().root.position,x+1.85,z-.09);actors.forEach(a=>{a.angle=view;a.root.rotation.y=view});follow.copy(pos());yaw=view;pitch=.318;zoom=9.57;save()}
+function swap(){cancelDuet();gesture=null;if(act||preview||paused)return;if(ride)leaveSwing();fishAt=0;auto=null;S.active=1-S.active;ding(2);player().hop=.42;pair();save()}
 function shiftTime(h){S.minute=h!==undefined?h:S.minute<660?750:S.minute<960?1060:S.minute<1140?1210:492;updateTime();save()}
 function add(x,z,title,fn,y=1.28,r=2.14,key='',idx=-1){poi.push({x,z,title,fn,y,r,key,idx})}
 const secrets=[[-15.1,5.8,'柿叶书签'],[31.1,-8.6,'青瓷小碗'],[3.5,23.1,'金色麦穗'],[-20,12.7,'褪色门牌'],[13.8,-19.8,'小纸风车'],[27.6,15.2,'溪边贝壳']];
@@ -611,7 +623,7 @@ const trinkets=secrets.map(([x,z])=>{let o=group(scene,x,.93,z);shape(o,gem,0xff
 let lastPick=-30;
 function leaveSwing(){ride=false;relocate(pos(),-3,-2.16);relocate(other().root.position,-1.7,-1.76);zoom=9.57;pitch=.318;refresh()}
 function refresh(){
-poi=[];addLife();let [q,d,label,pts]=jobs[stage],done=S.done.length;
+poi=[];addLife();addFriends();let [q,d,label,pts]=jobs[stage],done=S.done.length;
 if(stage<8){pts.forEach(([x,z],i)=>{
 if(S.done.includes(i)||[2,3].includes(stage)&&i!==done)return;
 let title=stage===3?['安装立柱','搭建横梁','挂上秋千'][i]:label;
@@ -621,7 +633,7 @@ if(swing)add(-3,-3.56,ride?'离开秋千':'坐上秋千',()=>{ride=!ride;if(ride
 if(stage>6)add(-3.92,.17,'喝一杯下午茶',()=>{perform("tea",1.58);shiftTime(1030);toast('柿子茶泡好了，和'+names[1-S.active]+'一起晒会儿太阳。');ding(3);burst(-3.92,.16)},1.36)
 for(let i=0;i<7;i++){let x=-25+5*(i%3),z=-6+floor(i/3)*5;add(x,z,'摘柿子',()=>{if(L.picked.includes(i))return toast('这棵树今天摘过了，去旁边看看。');if(now-lastPick<.35)return toast('稍等一下，再摘下一颗。');perform("pick",1.12,x,z);lastPick=now;L.picked.push(i);let n=S.active?2:1;S.fruit+=n;L.goods[3]+=n;L.count[3]+=n;lifeHud();toast('摘到甜柿子 · 共 '+S.fruit+' 颗');burst(x,z);player().hop=.45;ding(2);save()},1.96,2.43)}
 for(let z of [-12,10])add(21.5,z,'桥上钓鱼',()=>{fishAt=now+1.4+rand()*2.2;note(196);yaw=0},1.7,3.98)
-for(let x of [-21,6,30])add(x,10,'查看路牌',openMap,1.86)
+for(let x of [-21,6,27])add(x,10,'查看路牌',openMap,1.86)
 secrets.forEach(([x,z,t],i)=>{trinkets[i].visible=!S.found.includes(i);if(trinkets[i].visible)add(x,z,'拾取'+t,()=>{perform("harvest",1.13,x,z);S.found.push(i);lifeHud();ding(4);burst(x,z);toast('纪念物 · '+t+'　'+S.found.length+'/6');refresh();save()},1.72)})
 }
 function begin(i,x,z,title){
@@ -637,7 +649,7 @@ if(complete){toast(S.stage===8?'小院落成！去坐坐秋千吧。':'下一步
 else if(stage===0&&S.done.length===4)toast('推车装满了，去红灯笼下的院门。')
 }
 function interact(){
-if(paused||act||preview||nightfall)return;
+if(paused||act||preview||nightfall)return;cancelDuet();
 if(build>=0)return place();
 if(fishAt){let hit=now>=fishAt&&now<fishAt+(L.rod?2.9:1.52);fishAt=0;if(!hit)return toast('收竿太早啦，再试一次。');let name=pick(['溪石斑','小白条','红鲤鱼','金鳞鲫']);perform("fish",1.36);S.fish.push(name);L.goods[4]++;L.count[4]++;lifeHud();burst(pos().x,pos().z);ding(4);toast('钓到了'+name+'！共 '+S.fish.length+' 尾');save();return}
 if(ride){leaveSwing();return}
@@ -655,34 +667,34 @@ p.y=h;a.ao.position.set(p.x,h+.028,p.z+.02);a.ao.visible=!(ride&&a===player())
 }
 function tick(dt){
 let p=pos(),c=other().root.position,dx=(+!!keys.KeyD||+!!keys.ArrowRight)-(+!!keys.KeyA||+!!keys.ArrowLeft),dz=(+!!keys.KeyS||+!!keys.ArrowDown)-(+!!keys.KeyW||+!!keys.ArrowUp);
-dx+=stickX;dz+=stickZ;if(dx||dz){if(gesture?.kind==="together")gesture=null;if(ride){leaveSwing()}auto=null;fishAt=0}
+dx+=stickX;dz+=stickZ;if(dx||dz||auto)cancelDuet();if(dx||dz){if(gesture?.kind==="together")gesture=null;if(ride){leaveSwing()}auto=null;fishAt=0}
 let vx=dx*cos(yaw)+dz*sin(yaw),vz=dz*cos(yaw)-dx*sin(yaw);
 if(auto){vx=auto.x-p.x;vz=auto.z-p.z;if(hypot(vx,vz)<.21||now-auto.time>7){auto=null;vx=vz=0}}
-if(act||ride||preview||nightfall)vx=vz=0;
+let paired=duetStep();if(paired||act||ride||preview||nightfall)vx=vz=0;
 let speed=dt*(keys.ShiftLeft||keys.ShiftRight?6.58:3.85)/max(.001,hypot(vx,vz));
 move(player(),vx*speed,vz*speed,dt);
 let d=dist(c,p.x,p.z),k=min(6.6*dt,max(0,d-1.93))/max(.001,d);
-if(ride)move(other(),0,0,dt);else if(d>4.5||inside(c.x,c.z)!==inside(p.x,p.z)&&d>2.42)relocate(c,p.x+cos(yaw)*1.48,p.z-sin(yaw)*1.48)
+if(ride||paired||d<2.58&&hamlets.some(v=>dist(p,...v.door)<3.05)&&!vx&&!vz)move(other(),0,0,dt);else if(d>4.5||inside(c.x,c.z)!==inside(p.x,p.z)&&d>2.42)relocate(c,p.x+cos(yaw)*1.48,p.z-sin(yaw)*1.48)
 else move(other(),(p.x-c.x)*k,(p.z-c.z)*k,dt);
 if(!ride&&dist(c,p.x,p.z)<1.43){
 let a=atan2(c.x-p.x,c.z-p.z),set=false;
 for(let j of [0,.38,-.38,.79,-.79,1.34,-1.34,1.82,-1.82,2.34,-2.34,3.14]){let X=p.x+1.47*sin(a+j),Z=p.z+1.47*cos(a+j);if(free(X,Z)){c.x=X;c.z=Z;set=true;break}}
 if(!set)relocate(c,p.x+1.95,p.z)}
-if(cart&&S.done.length&&!act){
+if(cart&&S.done.length&&!act){cart.visible=!paired;
 let a=player(),ang=a.root.rotation.y,dx=sin(ang),dz=cos(ang);
-cart.visible=free(p.x+dx*1.72,p.z+dz*1.72)&&dist(c,p.x+dx*1.72,p.z+dz*1.72)>1.21;cart.rotation.y=ang+pi;cart.position.set(p.x+dx*1.77,0,p.z+dz*1.77);if(cart.visible){for(let h of a.arms)h.rotation.x=-.969;a.body.rotation.x=.105}}
+cart.visible=!paired&&inside(p.x,p.z)&&free(p.x+dx*1.72,p.z+dz*1.72)&&dist(c,p.x+dx*1.72,p.z+dz*1.72)>1.21;cart.rotation.y=ang+pi;cart.position.set(p.x+dx*1.77,0,p.z+dz*1.77);if(cart.visible){for(let h of a.arms)h.rotation.x=-.969;a.body.rotation.x=.105}}
 if(swing){swing.rotation.x=sin(now*2.23)*(ride?.317:.063);if(ride){let a=swing.rotation.x;actors.forEach((v,i)=>{v.root.position.set(-3+(i?1:-1)*.674,3.24-2.564*cos(a),-3.815-2.54*sin(a));v.legs.forEach(l=>l.rotation.x=-1.24);v.angle=0;v.ao.visible=false;v.head.rotation.x=.01})}}
 if(act&&now-act.start>=act.length)finish();
 if(fishAt&&now>fishAt+(L.rod?2.9:1.52)){fishAt=0;toast('鱼跑掉了，等出现提示再按 E。')}
 if(!preview){S.minute+=dt*2.35;if(S.minute>=1320&&!act&&!fishAt&&!ride&&build<0){S.minute=1290;sleepMenu()}if(now-lastSave>4){save();lastSave=now}}
 selectPOI()
 }
-function selectPOI(){let p=pos();let best=999;near=null;for(let v of poi){let l=dist(p,v.x,v.z),weight=v.key?1.2:v.idx>=0&&l<.8?2:0;if(l<v.r&&l-weight<best){best=l-weight;near=v}}
+function selectPOI(){let p=pos();let best=999;near=null;for(let v of poi){let l=dist(p,v.x,v.z),weight=v.key?1.2:v.idx>=0&&l<.8?2:0;if(v.idx===-5)weight=1.6;if(l<v.r&&l-weight<best){best=l-weight;near=v}}
 if(build>=0)positionGhost()
 }
 
 
-const paths={bag:'M4 8h16l1 13H3zM8 10V6a4 4 0 1 1 8 0v4',heart:'M12 21 3 12C-2 4 8 0 12 7c4-7 14-3 9 5z',mail:'M2 5h20v14H2zM3 6l9 7 9-7',leaf:'M3 19C5 5 15 10 21 3C22 18 13 24 6 18M3 22L15 12',help:'M9 9a3 3 0 1 1 5 2l-2 2v1M12 17v.2M12 2a10 10 0 1 0 .01 0',full:'M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5',map:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15',cam:'M3 7h5l1-3h6l1 3h5v13H3zM12 10a3.5 3.5 0 1 0 .01 0',pin:'M12 22S4 14 4 9a8 7.5 0 1 1 16 0c0 5-8 13-8 13M12 6a3 3 0 1 0 .01 0',sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5',switch:'M3 8h17l-5-5M21 16H4l5 5',close:'M5 5l14 14m0-14L5 19',sun:'M12 6a6 6 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',moon:'M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11',hammer:'M4 6l5-3 5 1 6 6-4 4-2-2-9 10-3-3 10-9-3-3z',book:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',home:'M2 12L12 3l10 9M5 10v11h14V10M10 21v-7h4v7'};
+const paths={cook:'M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 12h2m16 0h2M4 7h16M10 4h4',bag:'M4 8h16l1 13H3zM8 10V6a4 4 0 1 1 8 0v4',heart:'M12 21 3 12C-2 4 8 0 12 7c4-7 14-3 9 5z',mail:'M2 5h20v14H2zM3 6l9 7 9-7',leaf:'M3 19C5 5 15 10 21 3C22 18 13 24 6 18M3 22L15 12',help:'M9 9a3 3 0 1 1 5 2l-2 2v1M12 17v.2M12 2a10 10 0 1 0 .01 0',full:'M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5',map:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15',cam:'M3 7h5l1-3h6l1 3h5v13H3zM12 10a3.5 3.5 0 1 0 .01 0',pin:'M12 22S4 14 4 9a8 7.5 0 1 1 16 0c0 5-8 13-8 13M12 6a3 3 0 1 0 .01 0',sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5',switch:'M3 8h17l-5-5M21 16H4l5 5',close:'M5 5l14 14m0-14L5 19',sun:'M12 6a6 6 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',moon:'M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11',hammer:'M4 6l5-3 5 1 6 6-4 4-2-2-9 10-3-3 10-9-3-3z',book:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',home:'M2 12L12 3l10 9M5 10v11h14V10M10 21v-7h4v7'};
 const icon=id=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[id]+'"/></svg>';
 document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon));
 function face(i){return `<div class="portrait ${i?'pink':''}"><svg viewBox="0 0 100 100"><ellipse fill="${i?'#ffbfca':'#ffdc52'}" cx="50" cy="104" rx="39" ry="27"/><g fill="#ffe16b"><circle cx="19" cy="36" r="8"/><circle cx="81" cy="36" r="8"/><path d="M50 19C5 19-16 90 50 90S95 19 50 19"/></g>${i?'<path fill="white" d="M6 57Q13 17 50 17T94 56Q78 34 71 38T59 32T45 32T29 37T6 57"/>':''}<ellipse cx="50" cy="18" rx="12" ry="9" fill="#ff8a15"/><path d="M50 10Q50 1 60 3Q58 10 50 10${i?'Q41 10 40 2Q49 3 50 10':''}" fill="#50973e"/>${i?'<rect x="33" y="18" width="34" height="5" rx="3" fill="#fff5c3"/>':''}${[34,66].map(x=>'<circle cx="'+x+'" cy="47" fill="#fff" r="6"/><circle cx="'+x+'" cy="48" fill="#252436" r="5"/><circle cx="'+(x+2)+'" cy="46" fill="white" r="1.5"/>').join('')}<ellipse cx="50" cy="68" rx="34" ry="19" fill="#ff9f27"/><path fill="none" stroke="#542f21" stroke-width="2" stroke-linecap="round" d="M42 73Q50 ${i?75:80} 58 73"/></svg></div>`}
@@ -691,8 +703,8 @@ function mission(){
 let s=S.stage,j=jobs[s],n=S.done.length;
 $('count').textContent=s+' / 8';$('quest').textContent=j[0];$('desc').textContent=s===0&&n===4?'把推车送到红灯笼下的院门。':j[1]+(s<8?'  '+n+'/'+j[3].length:'');
 $('bar').innerHTML=jobs.slice(0,8).map((_,i)=>'<i class="'+(i<s?'ok':s===i?'now':'')+'"></i>').join('')}
-function modal(t,html){if(act||nightfall)return;paused=true;stickX=stickZ=0;keys={};auto=null;$('veil').hidden=false;$('body').innerHTML='<h1>'+t+'</h1>'+html;$('body').parentNode.scrollTop=0}
-function closeMenu(){document.activeElement?.blur();last=performance.now();lastBench=0;paused=false;$('veil').hidden=true}
+function modal(t,html){if(act||nightfall)return;cancelDuet();$('veil').classList.remove('speaking');paused=true;stickX=stickZ=0;keys={};auto=null;$('veil').hidden=false;$('body').innerHTML='<h1>'+t+'</h1>'+html;$('body').parentNode.scrollTop=0}
+function closeMenu(){$('veil').classList.remove('speaking');document.activeElement?.blur();last=performance.now();lastBench=0;paused=false;$('veil').hidden=true}
 const btn=(label,fn,cl='')=>'<button class="btn '+cl+'" onclick="'+fn+'">'+label+'</button>';
 function journal(){modal('小院改造手册','<p>噜噜擅长清杂和木工，噜妹擅长园艺与布置。按 Tab 交换领队，两人都能完成全部工序。</p><div class="grid">'+jobs.slice(0,8).map(([q],i)=>'<div class="tile '+(i<S.stage?'done':i===S.stage?'on':'')+'">'+(i<S.stage?'✓':'0'+(i+1))+'　'+q+'</div>').join('')+'</div><p>'+jobs[S.stage][1]+'</p>'+btn('看完工效果','togglePreview()','accent')+btn('回到小院','goHome()')+btn('继续游戏','closeMenu()','light'))}
 function goHome(){gesture=null;closeMenu();cancelBuild();travel(-.65,2.55);refresh()}
@@ -701,14 +713,14 @@ function togglePreview(){closeMenu();cancelBuild();ride=false;preview=!preview;
 if(preview){confetti=[];auto=null;prevView=[yaw,pitch,zoom,...actors.map(a=>[a.root.position.clone(),a.angle])];actors.forEach((a,i)=>{a.root.position.set(-.6+i*1.72,.09,2.4);a.angle=.1});yaw=.14;pitch=.402;zoom=11.36}
 else{[yaw,pitch,zoom]=prevView;actors.forEach((a,i)=>{a.root.position.copy(prevView[i+3][0]);a.angle=prevView[i+3][1]})}
 follow.copy(pos());rebuild();refresh();padState();$('preview').hidden=!preview;for(let id of ['left','right','tips','place','tools','dock'])$(id).hidden=preview}
-function help(){modal('柿子小院 · 操作与存档','<p>触屏用左侧摇杆移动，点互动提示操作。<br>数字 1 看菜地，2 买卖，3 做饭和送礼，4 查看十五封信，5 睡到明早。C 换装，F3 显示实时帧率。<br>WASD 或方向键移动，Shift 奔跑，空格跳跃，E 互动，Tab 切换角色。也可以单击地面直线走过去。拖动鼠标旋转，滚轮缩放，R 恢复视角。</p><p>J 改造手册　M 山谷地图　B 自由布置　P 拍照保存　H 回家<br>点击上方时间可切换早晨、正午、黄昏与夜晚。Esc 返回。</p><p>从两盏红灯笼中间出门，沿路可去果林摘柿子，也可到木桥上钓鱼。山谷里藏着六件纪念物。</p><p>'+(saveOK?'进度自动保存在当前浏览器。换浏览器或移动网页前，请先导出存档。':'浏览器未允许本地存储，请手动导出存档。')+'</p>'+btn('画质 · '+modeNames[mode]+'  '+measured+' FPS','chooseMode(mode+1);help()','light')+btn('导出存档','exportSave()')+btn('导入存档','document.getElementById(\'import\').click()','light')+'<input id="import" type="file" accept=".json" hidden onchange="readSave(this)">'+btn('重新开始','resetAsk()','light')+btn('继续游戏','closeMenu()','accent'))}
+function help(){modal('露露之家 · 操作与存档','<p>触屏用左侧摇杆移动，点互动提示操作。<br>数字 1 看菜地，2 买卖，3 做饭和送礼，4 查看十五封信，5 睡到明早，N 串门，6 或 F 双人互动。C 换装，F3 显示实时帧率。<br>WASD 或方向键移动，Shift 奔跑，空格跳跃，E 互动，Tab 切换角色。也可以单击地面直线走过去。拖动鼠标旋转，滚轮缩放，R 恢复视角。</p><p>J 改造手册　M 山谷地图　B 自由布置　P 拍照保存　H 回家<br>点击上方时间可切换早晨、正午、黄昏与夜晚。Esc 返回。</p><p>从两盏红灯笼中间出门，沿路可去果林摘柿子，也可到木桥上钓鱼。山谷里藏着六件纪念物。</p><p>'+(saveOK?'进度自动保存在当前浏览器。换浏览器或移动网页前，请先导出存档。':'浏览器未允许本地存储，请手动导出存档。')+'</p>'+btn('画质 · '+modeNames[mode]+'  '+measured+' FPS','chooseMode(mode+1);help()','light')+btn('导出存档','exportSave()')+btn('导入存档','document.getElementById(\'import\').click()','light')+'<input id="import" type="file" accept=".json" hidden onchange="readSave(this)">'+btn('重新开始','resetAsk()','light')+btn('继续游戏','closeMenu()','accent'))}
 function download(name,url){let a=document.createElement('a');a.href=url;a.download=name;a.click()}
-function exportSave(){save();download('柿子小院存档.json','data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({...S,x:pos().x,z:pos().z})))}
+function exportSave(){save();download('露露之家存档.json','data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({...S,x:pos().x,z:pos().z})))}
 function resetAsk(){modal('重新开始？','<p>这会替换当前浏览器里的小院进度。可以先导出一份存档。</p>'+btn('画质 · '+modeNames[mode]+'  '+measured+' FPS','chooseMode(mode+1);help()','light')+btn('导出存档','exportSave()')+btn('算了','help()','light')+btn('确认重建','applySave(fresh())','accent'))}
-function applySave(v){if((v.summer!==false)!==actors[0].summer)changeLook();S=v;S.summer=actors[0].summer;afterCook=null;gesture=null;L=adoptLife(S);festTime=0;placeFarm();lifeHud();closeMenu();cancelBuild();rebuild();showDeco();travel(S.x,S.z);pair();refresh();mission()}
+function applySave(v){if((v.summer!==false)!==actors[0].summer)changeLook();S=v;S.summer=actors[0].summer;afterCook=null;gesture=null;L=adoptLife(S);visitText();festTime=0;placeFarm();lifeHud();closeMenu();cancelBuild();rebuild();showDeco();travel(S.x,S.z);pair();refresh();mission()}
 async function readSave(input){try{let v=JSON.parse(await input.files[0].text()),num=Number.isFinite,idx=(i,n)=>Number.isInteger(i)&&i>=0&&i<n;if(!Number.isInteger(v.day)||v.day<1||!idx(v.stage,9)||!idx(v.active,2)||!idx(v.hue,6)||![v.minute,v.x,v.z,v.day,v.fruit].every(num)||!v.done.every(i=>idx(i,5))||!v.found.every(i=>idx(i,6))||v.furn.length>80||!v.furn.every(([i,x,z,a])=>idx(i,6)&&[x,z,a].every(num))||!v.fish.every(x=>['溪石斑','小白条','红鲤鱼','金鳞鲫'].includes(x)))throw 0;applySave(v)}catch{alert('无法读取，请选择本游戏导出的 JSON 存档。')}}
-const areas=[['柿子小院',-.65,2.55],['甜柿林',-20,.6],['石桥村',-13,-11.8],['双溪桥',21.5,-12],['稻香田',-2,14],['溪东草甸',30,10]];
-function openMap(){modal('山谷漫游','<canvas id="map" width="1000" height="515"></canvas><p>点击地图上的地名即可前往。金色小点标记未收集的纪念物。</p><div class="line">甜柿 × '+S.fruit+'　钓获 × '+S.fish.length+'　纪念物 '+S.found.length+'/6</div><p>'+S.found.map(i=>secrets[i][2]).join(' · ')+'　'+Array.from(new Set(S.fish)).join(' · ')+'</p>'+btn('返回','closeMenu()'));
+const areas=[['露露之家',-.65,2.55],['甜柿林',-20,.6],['石桥村',-13,-11.8],['双溪桥',21.5,-12],['稻香田',-2,14],['溪东草甸',30,10]];
+function openMap(){modal('山谷漫游','<canvas id="map" width="1000" height="515"></canvas><p>点击地图上的地名即可前往。金色小点标记未收集的纪念物。</p><div class="line">甜柿 × '+S.fruit+'　钓获 × '+S.fish.length+'　纪念物 '+S.found.length+'/6</div><p>'+S.found.map(i=>secrets[i][2]).join(' · ')+'　'+Array.from(new Set(S.fish)).join(' · ')+'</p>'+btn('串门 · 三处新地点','neighbors()','accent')+btn('返回','closeMenu()'));
 let m=$('map'),c=m.getContext('2d'),X=x=>498+x*11.4,Y=z=>251+z*9.36;
 c.fillStyle='#bad480';c.fillRect(0,0,1000,515);c.fillStyle='#68bfc6';c.fillRect(X(18),0,80,515);c.fillStyle='#f8e6ab';for(let j of [-12,10])c.fillRect(0,Y(j)-11,1000,22);c.fillRect(X(-21)-11,Y(-12),22,210);c.fillRect(X(6)-10,Y(-12),20,134);
 c.fillStyle='#f6d79e';c.fillRect(X(-9),Y(-8),206,151);c.strokeStyle='#a86b40';c.lineWidth=6;c.strokeRect(X(-9),Y(-8),206,151)
@@ -730,7 +742,7 @@ function choose(i){gesture=null;closeMenu();if(!inside(pos().x,pos().z))goHome()
 function positionGhost(){ghost.position.set(pos().x-sin(yaw)*1.92,.112,pos().z-cos(yaw)*1.92);ghost.rotation.y=rot;ghost.visible=!S.furn.some(v=>hypot(v[1]-ghost.position.x,v[2]-ghost.position.z)<1.4)}
 function place(){let {x,z}=ghost.position;if(S.furn.length>=80)return toast('摆件已经放满了');if((x>4.18&&x<7.4&&z< -4.7)||hypot(x+.68,z-2.5)<1.56||hypot(x-1,z-2.5)<1.36||hypot(x+3,z+3.9)<1.72||!free(x,z)||beds.some(([u,v])=>hypot(u-x,v-z)<1.12)||abs(x)>8||abs(z)>7||dist(other().root.position,x,z)<1.4||S.furn.some(v=>hypot(v[1]-x,v[2]-z)<1.45))return toast('这里放不下，挪个位置试试。');perform("place",.77,x,z);S.furn.push([build,x,z,rot]);lifeHud();showDeco();ding(2);burst(x,z);save()}
 function cancelBuild(){if(ghost){clear(ghost);scene.remove(ghost);ghost=null}build=-1;padState();$('buildbar').hidden=true}
-function shot(){renderFilm();download('柿子小院-'+Date.now()+'.png',$('world').toDataURL());toast('已拍下无界面照片');ding(2)}
+function shot(){renderFilm();download('露露之家-'+Date.now()+'.png',$('world').toDataURL());toast('已拍下无界面照片');ding(2)}
 $('pair').onclick=swap;$('time').onclick=()=>shiftTime();$('help').onclick=help;$('close').onclick=closeMenu;$('resume').onclick=togglePreview;$('action').onclick=interact;$('mission').onclick=journal;$('veil').onclick=e=>{if(e.target===$('veil'))closeMenu()};$('sound').onclick=()=>{S.muted=!S.muted;pair();audio();save();ding(2)}
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('请按 F11 切换全屏')}}
 for(let [id,key,t,fn] of [['book','J','改造手册',journal],['hammer','B','自由布置',workshop],['map','M','山谷地图',openMap],['cam','P','保存照片',shot]]){let b=document.createElement('button');b.title=t;b.className='round';b.innerHTML=icon(id)+'<b>'+key+'</b>';b.onclick=()=>{if(act)return;cancelBuild();fn()};$('tools').append(b)}
@@ -741,7 +753,7 @@ for(let b of blockers){
 let X=b.x-p.x,Z=b.z-p.z,d=X*X+Z*Z;
 if(d>(compactView?196:b.tree?670:1100)){b.o.visible=false;continue}
 let t=clamp((X*dx+Z*dz)/max(.001,dd),0,1);
-b.o.visible=!(t>.013&&d<(sqrt(dd)+b.r)**2&&1.12+(c.y-1.12)*t<b.h+.62&&hypot(X-t*dx,Z-t*dz)<b.r+.3);
+b.o.visible=!(t>.013&&d<(sqrt(dd)+b.r)**2&&1.12+(c.y-1.12)*t<b.h+.62&&hypot(X-t*dx,Z-t*dz)<b.r+(b.tree?2.05:.45));
 if(d<1.46&&b.tree)b.o.visible= X*dx+Z*dz<0
 }}
 const implements3D=Array.from({length:8},(_,i)=>{
@@ -754,16 +766,16 @@ if(i===7){cyl(g,wood,0,.194,0,.054,.434);ball(g,0xffcf4b,0,.5,0,.182)}
 g.visible=false;return batch(g)})
 let rod=group(scene);line(rod,wood,[0,0,0],[.1,1.88,2],.04);line(rod,0xffefd7,[.1,1.88,2],[0,-.96,2.4],.011);ball(rod,0xff4116,0,-.83,2.4,.102);batch(rod);
 const decorField=group(scene);
-for(let [x,z] of [[-21,10],[6,10],[30,10]]){box(decorField,wood,x,.88,z,.14,1.78,.14);box(decorField,oak,x,1.56,z,1.52,.49,.135);box(decorField,cream,x,1.56,z+.081,.84,.069,.047);for(let i of [-1,1])box(decorField,cream,x+.37,1.56+i*.083,z+.09,.26,.073,.035).rotation.z=-i*.72}
+for(let [x,z] of [[-21,10],[6,10],[27,10]]){box(decorField,wood,x,.88,z,.14,1.78,.14);box(decorField,oak,x,1.56,z,1.52,.49,.135);box(decorField,cream,x,1.56,z+.081,.84,.069,.047);for(let i of [-1,1])box(decorField,cream,x+.37,1.56+i*.083,z+.09,.26,.073,.035).rotation.z=-i*.72}
 for(let j of [-1,1])for(let i=0;i<42;i++){let x=rng(-8.5,8.5),z=rng(-7.74,7.77);if(abs(z-1)<1.9&&j===1)continue;
 let u=j<0?-8.55:8.61;
 if(i%3===0)bush(decorField,u,0,z,rng(.3,.54));
 if(i%2===0)plant(decorField,u-.31*j,z,rng(.33,.64),pick([cream,0xff9233,0xffd747]),.045);
 if(x<3.41&&i%2===0)plant(decorField,x,-7.42,.51,pick(blooms),.026)}
 for(let j=0;j<52;j++){let x=rng(-8.5,8.5),z=rng(-7,7);if(abs(x)<6.7&&abs(z)<6.5||x>4.5&&x<6.8)continue;rock(decorField,pick([0xe3aa33,0xdd8a2e,0xbfa632]),x,.054,z,.1,.015,.05).rotation.y=j}
-for(let j=0;j<24;j++){let x=rng(-8.57,3.54),h=rng(.2,1.22);if(j%2===1&&x>-3.73)continue;line(decorField,0x60843d,[x,2.88,-7.61],[x+.09,2.87-h,-7.62],.016);
-for(let k=0;k<8;k++)ball(decorField,pick(green),x+rng(-.12,.15),2.88-k*h/8,-7.56,.087,.134,.05).rotation.z=k%2?.61:-.61}
-batch(decorField,false);
+const vines=group(scene);for(let j=0;j<24;j++){let x=rng(-8.57,3.54),h=rng(.2,1.22);if(j%2===1&&x>-3.73)continue;line(vines,0x60843d,[x,2.88,-7.61],[x+.09,2.87-h,-7.62],.016);
+for(let k=0;k<8;k++)ball(vines,pick(green),x+rng(-.12,.15),2.88-k*h/8,-7.56,.087,.134,.05).rotation.z=k%2?.61:-.61}
+batch(decorField,false);batch(vines,false);
 const air=Array.from({length:53},()=>[rng(-9,9),rng(.45,3.96),rng(-8,8),rng(1,5)]),ripples=group(scene);
 for(let i=0;i<196;i++){box(ripples,i%3===0?0xc0ebe1:0x9adde5,rng(18.64,24.38),-.115,rng(-43,43),rng(.21,.85),.012,.045)}batch(ripples,false)
 function animateDetails(dt){
@@ -903,7 +915,7 @@ document.body.insertAdjacentHTML('beforeend',`<style>
 #titleScene .note b{margin-right:12px;letter-spacing:1px;font:500 .9em Arial;border:1px solid #fff4dbae;border-radius:5px;padding:3px 8px}
 #titleScene .switchQ{position:absolute;right:3.3vw;bottom:5vh;font-size:14px;letter-spacing:.1em;pointer-events:auto;color:#fff9e2;text-shadow:0 2px 6px #402219}
 #load{z-index:90}
-</style><div id="titleScene"><section><div class="by">噜噜和噜妹的</div><h2>柿子小院<span class="seal">归家</span></h2>
+</style><div id="titleScene"><section><div class="by">噜噜与噜妹　·　山谷日记</div><h2>露露之家<span class="seal">归家</span></h2>
 <button id="enter">${S.life?.date>1||S.stage||S.done.length||S.furn.length?'继续生活':'走进小院'}<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1"><path d="M3 16h24m-9-8 9 8-9 8"/></svg></button><div class="note"><b>ENTER</b>按回车进入　·　归家十五日</div></section><button id="outfit" class="switchQ" style="bottom:10vh" onclick="changeLook()"></button><button id="mode" class="switchQ">画质 · 精致</button></div>`)
 costumeLabel();$('mode').onclick=()=>chooseMode(mode+1)
 function entrance(){
@@ -927,7 +939,7 @@ for(let a of actors){a.head.rotation.y=(a.girl?-.026:.043)+.033*sin(now*1.35+a.g
 
 // Fifteen days of courtyard life. Always keep the existing world progress.
 const beds=Array.from({length:6},(_,j)=>[3.37+1.61*(j%3),4.31+1.68*floor(j/3)]),crops=['樱桃萝卜','小番茄','蜜南瓜'],days=[2,3,4],prices=[16,29,52,7,18,39,58,87],items=[...crops,'甜柿','鲜鱼','柿子脆萝卜','番茄鱼汤','南瓜柿饼'],costs=[4,8,13],recipes=[[0,3],[1,4],[2,3]],plotGroup=group(scene),fair=group(scene),stall=group(scene);
-const rawLife=()=>({date:1,cash:38,seeds:[4,2,1],goods:[0,0,0,0,0,0,0,0],beds:Array(6).fill(null),friend:0,met:false,gift:false,picked:[],flags:[],count:Array(12).fill(0),earned:0,can:false,rod:false,festival:false,letters:[],sale:0});
+const rawLife=()=>({date:1,route:0,danced:0,hello:[0,0,0],cash:38,seeds:[4,2,1],goods:[0,0,0,0,0,0,0,0],beds:Array(6).fill(null),friend:0,met:false,gift:false,picked:[],flags:[],count:Array(12).fill(0),earned:0,can:false,rod:false,festival:false,letters:[],sale:0});
 function adoptLife(s){
 let b=rawLife(),v=s.life;
 if(v){for(let [k,d] of Object.entries(b)){
@@ -937,7 +949,7 @@ if(k==='beds')b[k]=d.map((_,j)=>{let r=a[j];return r&&[0,1,2].includes(r.c)&&Num
 else if(d.length)b[k]=d.map((_,j)=>Number.isInteger(a[j])?clamp(a[j],0,1e6):0);
 else b[k]=a.filter(x=>Number.isSafeInteger(x)&&x>=0&&x<80).slice(0,80)
 }}else{b.goods[3]=s.fruit;b.goods[4]=s.fish.length}
-b.date=max(1,b.date);s.life=b;return b}
+b.date=max(1,b.date);b.route=min(3,b.route);s.life=b;return b}
 let L=adoptLife(S),farmAct=null,festTime=0;
 const rainy=()=>[3,7,12].includes((L.date-1)%15+1),ripe=r=>r&&r.age>=days[r.c],wet=r=>r.wet||rainy(),bedTitle=i=>{let b=L.beds[i];return !b?'播种':ripe(b)?'采收'+crops[b.c]:wet(b)?'查看'+crops[b.c]:'浇水 · '+crops[b.c]};
 function placeFarm(){
@@ -985,7 +997,7 @@ perform("water",1.33,...beds[i]);waterBed(i);farmReward(i,L.can?'同排作物浇
 function waterBed(i){L.beds.forEach((v,j)=>{if(v&&!wet(v)&&!ripe(v)&&(i===j||L.can&&floor(j/3)===floor(i/3))){v.wet=true;L.count[1]++}})}
 function plantSeed(i,c){if(!L.seeds[c])return market();if(L.beds[i])return;closeMenu();perform("seed",.93,...beds[i]);L.seeds[c]--;L.count[0]++;L.beds[i]={c,age:0,wet:false};if(S.active)waterBed(i);farmReward(i,wet(L.beds[i])?'种子喝饱水了！':'播种完成 · 再按 E 浇水')}
 function farmReward(i,msg){let [x,z]=beds[i];player().angle=atan2(x-pos().x,z-pos().z);farmAct=now+.54;burst(x,z,14);placeFarm();updateLife(msg)}
-function updateLife(msg){if(msg){toast(msg);ding(2)}refresh();lifeHud();save()}
+function updateLife(msg){visitText();if(msg){toast(msg);ding(2)}refresh();lifeHud();save()}
 const deals=()=>[0,3,4,0,3,1,2,4,1,5,0,6,2,7,5][(L.date-1)%15],price=i=>prices[i]+(deals()===i?Math.ceil(prices[i]*.5):0);
 function tradeAnim(msg){let m=document.createElement('span');m.textContent='柿币 '+msg;m.style='position:fixed;left:50%;top:20%;transform:translateX(-50%);background:#205541;color:#fff4af;padding:12px 19px;border-radius:20px;pointer-events:none;z-index:26';document.body.append(m);m.animate([{opacity:0,translate:'0 13px'},{opacity:1,offset:.21},{opacity:1,offset:.72},{opacity:0,translate:'0 -55px'}],{duration:940}).onfinish=()=>m.remove()}
 function market(){
@@ -1021,7 +1033,7 @@ modal('归家十五日　·　'+title,`<div class="cal">${cal}</div><div class="
 function claim(i){if(i>=L.date||L.flags.includes(i)||!completeDay(i))return;L.flags.push(i);perform("mail",1.3);L.cash+=12+i*2;L.friend++;ding(4);updateLife();closeMenu();toast("第 "+(i+1)+" 封信盖好章啦 · 柿币 +"+(12+i*2))}
 function kitchen(){
 let who=names[1-S.active];
-modal('灶台边的悄悄话','<div class="letter"><small>'+who+'　♡ '+L.friend+'</small><p>'+notes[today()]+'</p>'+btn(L.met?'今天聊过了':'聊聊天　♡ +1','chatPal()','light')+btn(L.gift?'已送过礼物':'送一份礼物','giftMenu()','light')+'</div>'+btn('靠在一起','pairPose()','accent')+btn(S.summer?'换上小院装':'换上日常装','changeLook()','light')+'<h3>小院菜谱</h3>'+recipes.map(([a,b],i)=>`<div class="dish"><strong>${items[i+5]}</strong><span>${items[a]} ${L.goods[a]}/1　${items[b]} ${L.goods[b]}/1</span>${btn('做一份','cook('+i+')',L.goods[a]&&L.goods[b]?'accent':'light')}</div>`).join('')+'<p>送出亲手做的菜能增加 3 点默契。默契达到 8 点，伙伴会帮忙给田地浇水。</p>'+btn('逛集市','market()')+btn('看菜地','gardenMenu()','light')+btn('返回','closeMenu()','light'))}
+modal('灶台边的悄悄话','<div class="letter"><small>'+who+'　♡ '+L.friend+'</small><p>'+notes[today()]+'</p>'+btn(L.met?'今天聊过了':'聊聊天　♡ +1','chatPal()','light')+btn(L.gift?'已送过礼物':'送一份礼物','giftMenu()','light')+'</div>'+btn('双人互动','palMenu()','accent')+btn('靠在一起','pairPose()')+btn(S.summer?'换上小院装':'换上日常装','changeLook()','light')+'<h3>小院菜谱</h3>'+recipes.map(([a,b],i)=>`<div class="dish"><strong>${items[i+5]}</strong><span>${items[a]} ${L.goods[a]}/1　${items[b]} ${L.goods[b]}/1</span>${btn('做一份','cook('+i+')',L.goods[a]&&L.goods[b]?'accent':'light')}</div>`).join('')+'<p>送出亲手做的菜能增加 3 点默契。默契达到 8 点，伙伴会帮忙给田地浇水。</p>'+btn('逛集市','market()')+btn('看菜地','gardenMenu()','light')+btn('返回','closeMenu()','light'))}
 function chatPal(){if(L.met)return;perform("chat",2);L.friend++;L.count[6]++;L.met=true;other().hop=.42;closeMenu();updateLife(names[1-S.active]+'说，'+notes[today()])}
 function giftMenu(){if(L.gift)return;let list=items.map((n,i)=>L.goods[i]?btn(n+'　♡ +'+(i>=5?3:1),'give('+i+')'):'').join('');modal('送给'+names[1-S.active],list||'<p>背篓空空的。先去摘颗甜柿吧。</p>'+btn('去果林','visit(1)')+btn('返回','kitchen()','light'))}
 function give(i){if(L.gift||!L.goods[i])return;perform("gift",1.35);L.goods[i]--;L.friend+=i>=5?3:1;L.gift=true;L.count[8]++;other().hop=.45;closeMenu();burst(other().root.position.x,other().root.position.z);updateLife(names[1-S.active]+'收下了'+items[i]+'，默契 '+L.friend)}
@@ -1043,7 +1055,7 @@ if(rainy()){ctx.strokeStyle='#d8f6ff8c';ctx.lineWidth=1.2;ctx.beginPath();for(le
 if(festTime>now){for(let j=0;j<5;j++){let t=(now*.634+j*.391)%1;ctx.globalAlpha=(1-t)*.96;ctx.fillStyle=['#ffe9a1','#ffa483','#ffe1ec','#a8f4cc','#fff5a9'][j];for(let k=0;k<34;k++){let a=k*2.4,r=(1-(1-t)**3)*H*(.07+k%3*.044);ctx.fillRect((.12+j*.19)*W+cos(a)*r,H*(.18+.1*(j%2))+sin(a)*r+t*t*74,3,4)}}ctx.globalAlpha=1}
 }
 $('left').insertAdjacentHTML('beforeend','<button id="dayTask" onclick="letter()"></button>');
-$('hud').insertAdjacentHTML('beforeend',`<div id="dock">${[['1','菜地','gardenMenu','leaf'],['2','集市','market','bag'],['3','伙伴','kitchen','heart'],['4','来信','letter','mail'],['5','睡觉','sleepMenu','moon']].map(([n,s,f,ic])=>`<button onclick="if(!act&&!nightfall){cancelBuild();${f}()}">${icon(ic)}${s}<small>${n}</small></button>`).join('')}</div><div id="fps"></div>`);
+$('hud').insertAdjacentHTML('beforeend',`<div id="dock">${[['1','菜地','gardenMenu','leaf'],['2','集市','market','bag'],['3','厨房','kitchen','cook'],['4','来信','letter','mail'],['5','睡觉','sleepMenu','moon'],['6','双人','palMenu','heart']].map(([n,s,f,ic])=>`<button onclick="if(!act&&!nightfall){cancelDuet();cancelBuild();${f}()}">${icon(ic)}${s}<small>${n}</small></button>`).join('')}</div><div id="fps"></div>`);
 lifeHud()
 
 
@@ -1085,8 +1097,14 @@ prop('mail',o=>{box(o,0xfff1c1,0,0,0,.535,.33,.041);ball(o,0xe75a3b,0,0,.024,.05
 const drops=Array.from({length:18},()=>{let m=ball(heldRoot,0xa6e9ff,0,0,0,.022,.047,.022);m.castShadow=false;return m});
 const jawMat=new T.MeshBasicMaterial({color:0x50201f});
 for(let a of [...actors,...reserve]){
-let g=group(a.head,0,a.girl&&!a.summer?-.324:-.297,facePoint(a.girl,0,a.girl&&!a.summer?-.324:-.297)[2]+.006);
-g.rotation.x=.43;soft(g,jawMat,0,0,0,.099,.063,.012).castShadow=false;soft(g,0xff8790,0,-.027,.012,.057,.024,.007).castShadow=false;a.mouth=g;g.visible=false;
+let g=group(a.head);
+function smile(col,low,high,z){
+ let geo=new T.PlaneGeometry(1,1,24,7),p=geo.attributes.position;
+ for(let j=0;j<p.count;j++){let t=p.getX(j)*2,u=p.getY(j)+.5,x=t*.124,y=-.214+.021*t*t+mix(low,high,u)*(1-t*t)**.77;
+ p.setXYZ(j,x,y,facePoint(a.girl,x,y)[2]+z)}
+ geo.computeVertexNormals();let m=shape(g,geo,new T.MeshBasicMaterial({color:col,side:T.DoubleSide}),0,0,0,1);m.castShadow=false
+}
+smile(0x781f1d,-.079,.004,.004);smile(0xe35650,-.072,-.033,.006);a.mouth=g;g.visible=false;
 a.sunPatch=shade(scene,0,0,2.1,3.8,.028);a.sunPatch.rotation.order='YXZ';a.sunPatch.rotation.y=-1.27;a.sunPatch.material=shadeMat.clone();a.sunPatch.material.opacity=.55;
 a.footShadow=[-1,1].map(i=>shade(scene,0,0,1.02,.91,.023))
 }
@@ -1131,6 +1149,14 @@ if(fishAt){a.arms[1].rotation.x=-1.44+.09*sin(now*5);rod.position.copy(hand(a,1)
 if(!gesture||gesture.a!==a||now>gesture.start+gesture.len){gesture=null;return}
 let {kind:k,start,len,item}=gesture,t=clamp((now-start)/len,0,1),s=sin(t*pi),r=sin(t*tau),ang=a.root.rotation.y;
 let arm=a.arms[1];arm.rotation.x=-1.33*s;
+if(gesture.mid){pairMotion(gesture,t,s);return}
+if(k==='wave'){arm.rotation.x=-2.21*s-.26*sin(t*20);a.head.rotation.z=.116*sin(t*10);a.mouth.visible=true;return}
+if(k==='parcel'){
+ let v=hamlets[item];a.arms[1].rotation.x=-1.52*s;
+ let obj=grip(a,['daisy','bread','wand0'][item],1);let end=v.arms[0].localToWorld(new V(-.09,-.336,.1));
+ obj.position.lerp(end,(item===1?smoothStep(t,.13,.8):1-smoothStep(t,.13,.8)));obj.position.y+=.204*s;obj.visible=t<.97;
+ a.head.rotation.x=.137*s;return
+}
 if(k==='together'){
 let w=smoothStep(s,0,.69);
 for(let m of actors){let i=m===a?1:-1;m.angle=.13*i*w;
@@ -1198,6 +1224,386 @@ $('cancelTouch').onclick=cancelBuild;$('rotateTouch').onclick=()=>rot+=pi/4;
 function padState(){for(let k of ['jump','pinch'])$(k).hidden=build>=0||preview;for(let k of ['cancelTouch','rotateTouch'])$(k).hidden=build<0||preview;$('joy').hidden=$('footnote').hidden=preview}
 
 
+// Three adjoining hamlets. Geometry is built once, then batched per landmark.
+const hamlets=[
+ {place:'石桥花铺',name:'棉棉',role:'花匠',x:-5.22,z:-18.66,ink:'#ab4553',tone:'#ffe0d6'},
+ {place:'水车面包坊',name:'麦叔',role:'烘焙师',x:13.9,z:-18.36,ink:'#986124',tone:'#ffdf9a'},
+ {place:'风车花田',name:'青豆',role:'邮差',x:31.65,z:3.1,ink:'#276566',tone:'#cbe9df'}
+];
+const pine=0x256961,mint=0x639f88,rouge=0xbb4739,linen=0xffefcb,soil=0x643229,umber=0x84472d,caramel=0xc48246,honey=0xffb52c;
+function signboard(g,str,x,y,z,w,h,color='#234f46'){
+ let el=document.createElement('canvas');el.width=768;el.height=192;
+ let c=el.getContext('2d');c.fillStyle=color;c.fillRect(0,0,768,192);c.strokeStyle='#ffcf79';c.lineWidth=5;c.strokeRect(12,12,744,168);
+ c.textAlign='center';c.textBaseline='middle';c.font='bold 119px KaiTi, Microsoft YaHei';c.fillStyle='#ffefc0';
+ for(let i=0;i<str.length;i++)c.fillText(str[i],100+(i+.5)*568/str.length,103,549/str.length);
+ for(let a of [55,713]){c.beginPath();c.arc(a,96,10,0,tau);c.fill()}
+ let t=new T.CanvasTexture(el);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;let m=shape(g,plane,new T.MeshBasicMaterial({map:t}),x,y,z,w,h,1);m.castShadow=false
+}
+function bunting(g,x,y,z,w){
+ let p=[x-w/2,y,z];
+ for(let i=1;i<=16;i++){let q=[x-w/2+i*w/16,y-.66*sin(pi*i/16),z];line(g,bark,p,q,.014);
+ let m=shape(g,new T.CylinderGeometry(.196,.001,.34,3),[0xe66554,honey,0x68b4af,linen][i%4],(p[0]+q[0])/2,(p[1]+q[1])/2-.17,z,.92,1,.06);m.rotation.z=atan2(q[1]-p[1],q[0]-p[0]);p=q}
+}
+function planter(o,x,y,z,s,i=0){
+ let g=group(o,x,y,z);g.scale.setScalar(s);
+ cyl(g,i?pine:brick,0,.225,0,.304,.45);cyl(g,i?mint:caramel,0,.433,0,.345,.115);
+ cyl(g,soil,0,.49,0,.29,.012);cyl(g,linen,0,.322,0,.308,.038);
+ for(let j=0;j<7;j++){let a=2.4*j;let k=sin(a)*.23,l=cos(a)*.23;
+ ball(g,pick(green),k,.64,l,.14,.255,.121).rotation.z=-2*k;
+ let m=group(g,k,.81+.124*sin(j),l);m.rotation.y=a*.45-.8;
+ for(let u=0;u<5;u++)shape(m,petalGeo,[0xf1667a,0xffdb65,0xfff1de,0xe57995][(j+i)%4],.084*sin(u*1.257),.084*cos(u*1.257),0,.072,.077,.068);
+ ball(m,0xffbb27,0,0,.052,.059)}
+}
+function villageRoof(o,w,h,d,red){
+ let C=red?[0xa5382e,0xb34734,0xd35836,0xbe4a2d]:[0x285657,0x336768,0x387478,0x437677];
+ for(let s of [-1,1]){
+ let a=group(o,0,h,0);a.rotation.x=s*.406;
+ box(a,soil,0,-.116,s*d/2,w,.21,d);
+ for(let j=0;j<7;j++){let z=(j+.5)*d/7;
+ box(a,C[j%3],0,.102-j*.012,s*z,w+.08,.16,d/7+.026);
+ for(let i=-15;i<=15;i++)line(a,pick(C),[i*w/30,.17-j*.012,s*(z-d/14)],[i*w/30,.17-j*.012,s*(z+d/14+.042)],.074)}
+ box(a,umber,0,-.21,s*d,w+.11,.184,.174);
+ for(let k of [-1,1])box(a,caramel,k*w*.505,-.01,s*d/2,.132,.332,d+.19)}
+ line(o,soil,[-w*.53,h+.21,0],[w*.53,h+.21,0],.166);
+ for(let k of [-1,1])line(o,caramel,[w*.49*k,h+.22,0],[w*.56*k,h+.49,0],.12)
+}
+function windowPane(o,x,y,z,w,h){
+ box(o,soil,x,y,z,w+.14,h+.175,.13);box(o,0xffcf76,x,y,z+.077,w,h,.063);
+ for(let k of [-1,0,1]){box(o,umber,x+w*.49*k,y,z+.122,.072,h+.068,.099);
+ box(o,k===-1?caramel:umber,x,y+k*h*.49,z+.118,w+.18,k===-1?.144:.067,.152)}
+}
+function bakeShop(v,i){
+ let {o,g,z,x}=v;
+ const red=i===1,c=red?rouge:pine;
+ box(g,paintSkin,0,2.1,0,6.42,4.2,4.2);box(g,0x915440,0,.245,0,6.49,.53,4.28);
+ villageRoof(g,7.44,4.95,3.04,red);
+ box(g,oak,0,3.93,2.15,6.53,.152,.19);
+ for(let s of [-1,1]){
+ for(let a of [1,3.11])box(g,umber,s*a,2.01,2.18,.19,4.12,.24);
+ windowPane(g,s*2.045,1.76,2.17,1.62,1.677);
+ box(g,c,s*.453,1.385,2.16,.878,2.818,.153);windowPane(g,s*.46,1.963,2.234,.59,.892);
+ box(g,c,s*.462,.704,2.264,.695,.988,.063);ball(g,honey,s*.14,1.141,2.33,.069);
+ lantern(g,s*2.82,3.49,2.64,.72);
+ for(let j=0;j<3;j++)planter(g,s*(1.39+.584*j),.94,2.52,.64,j%2);
+ box(g,wood,2.08*s,.819,2.5,2.07,.26,.56);
+ for(let j=-3;j<=3;j++){let X=s*2.075+j*.324,col=j%2?linen:red?0xea6240:0x50aaa1;
+ box(g,col,X,2.984,2.72,.325,.094,1.32).rotation.x=.29;
+ box(g,col,X,2.735,3.35,.325,.23,.076);ball(g,col,X,2.638,3.35,.163,.127,.046)}
+ }
+ box(g,soil,0,3.357,2.871,2.9,.671,.226);signboard(o,v.place,0,3.357,2.991,2.791,.602,red?'#943f26':'#1a5852');
+ box(g,0xc3aa82,0,.091,2.457,2.12,.21,.65);
+ block(x,z+.33,6.54,5.08);
+ if(!red){
+ for(let side of [-1,1]){
+ let a=group(g,side*3.43,0,3.84);a.rotation.y=-side*.33;
+ for(let k=0;k<2;k++){box(a,wood,0,.193+k*.49,-k*.681,2.13,.37+k*.49,.672);
+ for(let t=-1;t<=1;t++)planter(a,t*.674,.381+k*.49,-k*.681,.843,(t+k+1)%2)}
+ block(x+side*3.43,z+3.46,2.15,1.46)}
+ for(let j=-3;j<=3;j++){let b=group(g,j*.9,4.33,1.29);b.rotation.x=-.07;ball(b,pick(green),0,.24,0,.58,.52,.67);
+ for(let a=0;a<8;a++){let X=rng(-.46,.46),Y=rng(-.22,.58);ball(b,pick([0xff93ad,0xffdee6,0xf55c75]),X,Y,.48,.166)}}
+ }else{
+ box(g,brick,-2.31,4.37,-.69,.75,2.64,.81);box(g,soil,-2.31,5.61,-.69,.93,.236,.923);
+ let wheel=v.wheel=group(o,4.81,1.49,1.32),w=group(wheel);
+ for(let s of [-1,1]){
+ for(let j=0;j<16;j++){let a=j*tau/16,b=a+tau/16;
+ line(w,umber,[1.54*sin(a),1.54*cos(a),s*.51],[1.54*sin(b),1.54*cos(b),s*.51],.16,true);
+ line(w,caramel,[0,0,s*.48],[1.55*sin(a),1.55*cos(a),s*.48],.108,true);
+ ball(w,honey,1.51*sin(a),1.51*cos(a),s*.61,.051);
+ if(s===1)box(w,oak,1.643*sin(a),1.643*cos(a),0,.41,.091,1.14).rotation.z=-a}}
+ line(w,soil,[0,0,-.92],[0,0,.92],.242);line(w,honey,[0,0,.88],[0,0,.96],.169);batch(w);
+ for(let s of [-1,1])line(g,wood,[4.81+s*.76,0,2.091],[4.81,1.56,2.091],.136,true);
+ block(x+4.81,z+1.32,3.44,1.62);
+ let a=group(g,-3.02,0,3.61);a.rotation.y=.27;
+ for(let s of [-1,1]){box(a,soil,s*1.06,1.43,0,.1,2.86,.13);shape(a,ring,umber,s*1.1,.42,0,.337).rotation.y=pi/2}
+ box(a,oak,0,.64,0,2.21,.612,1.128);box(a,caramel,0,.983,0,2.461,.132,1.296);
+ for(let k=-3;k<=3;k++){let C=k%2?rouge:linen;box(a,C,k*.36,2.48,0,.36,.106,1.84).rotation.x=.18;ball(a,C,k*.36,2.28,.884,.18,.186,.06)}
+ for(let j=0;j<3;j++)for(let k=-2;k<=2;k++){let b=group(a,k*.442,1.094,(j-1)*.38);b.rotation.y=.26;soft(b,0xd58531,0,0,0,.218,.153,.151);for(let n=-1;n<=1;n++)ball(b,0xffcb76,n*.09,.125,0,.026,.027,.077).rotation.y=.34}
+ block(x-3.02,z+3.61,2.33,1.39);planter(g,2.564,0,3.04,1.22)}
+}
+function meadowMill(v){
+ let {g,o,x,z}=v;
+ let geo=new T.CylinderGeometry(1.63,2.35,5.24,24);
+ shape(g,geo,0xffedc4,0,2.59,0,1);
+ for(let h of [.3,2.92,4.92,5.22])cyl(g,h===.3?umber:pine,0,h,0,2.457-h*.136,.27);
+ shape(g,new T.CylinderGeometry(.14,2.35,1.98,24),0xd24928,0,6.24,0,1);ball(g,honey,0,7.3,0,.213);
+ box(g,wood,0,1,2.24,1.61,2.08,.32);box(g,pine,0,.998,2.428,1.375,1.95,.13);windowPane(g,0,1.524,2.51,.64,.65);
+ for(let s of [-1,1]){let a=group(g,0,0,0);a.rotation.y=s*1.06;windowPane(a,0,1.67,2.183,.791,1.21);planter(g,s*1.75,0,2.11,1.026)}
+ let m=v.wheel=group(o,0,5.21,2.943),f=group(m);line(g,soil,[0,5.21,1.45],[0,5.21,2.94],.237);
+ for(let i=0;i<4;i++){let b=group(f);b.rotation.z=i*pi/2;
+ box(b,umber,0,1.69,0,.162,3.47,.15);
+ for(let j=0;j<8;j++){let w=.4+j*.068;box(b,j===6?0xe17944:linen,w/2,.96+.309*j,0,w,.3,.054);box(b,caramel,w/2,.83+.309*j,.044,w,.04,.034)}
+ line(b,caramel,[.361,.791,0],[.917,3.291,0],.04)}
+ soft(f,rouge,0,0,.086,.402,.402,.28);soft(f,honey,0,0,.336,.191,.191,.106);batch(f);
+ block(x,z+.18,4.48,4.85);
+ for(let s of [-1,1]){
+ for(let j=0;j<5;j++){box(g,linen,s*(2.43+j*1.35),.482,3.51,.148,1.034,.163);if(j<4)for(let y of [.35,.782])box(g,linen,s*(3.11+j*1.35),y,3.51,1.42,.132,.086)}
+ block(x+5.13*s,z+3.51,5.66,.196);
+ for(let j=0;j<117;j++){let X=s*rng(2.42,8.65),Z=rng(-3.89,6.15);if(s>0&&Z>4.5&&X<3.96||s<0&&Z>4&&X>-3.1)continue;if(abs(Z-3.51)<.22)continue;
+ let a=group(g,X,0,Z);a.rotation.y=rng(-.75,.75);let h=rng(.34,1.12);
+ line(a,green[0],[0,0,0],[0,h,0],.02);
+ for(let k of [-1,1])ball(a,pick(green),k*.091,h*.531,0,.072,.17,.047).rotation.z=-k*.736;
+ if(j%3){let c=pick([0xffc61c,honey,0xffe26e,linen,0xffac20]);for(let u=0;u<8;u++)shape(a,petalGeo,c,.127*sin(u*pi/4),h+.127*cos(u*pi/4),0,.081,.082,.046);ball(a,0x8c4a24,0,h,.024,.104,.104,.055)}
+ else ball(a,pick([0xfb6a55,cream,0xff98a3]),0,h,0,.121,.155,.122)}
+ }
+ let post=group(g,-2.39,0,4.84);cyl(post,oak,0,.714,0,.102,1.428);box(post,rouge,0,1.442,0,.773,.518,.678);
+ line(post,rouge,[0,1.68,-.34],[0,1.68,.34],.386);box(post,ink,0,1.627,.387,.52,.074,.061);box(post,linen,0,1.376,.35,.37,.171,.035);block(x-2.39,z+4.84,.77,.71);
+ signboard(o,'山谷邮局',0,2.556,2.596,2.07,.51);
+ for(let j=-3;j<=3;j++)for(let k=0;k<6;k++)box(g,(k+j)%2?0xe56042:linen,2.47+j*.33,.019,5.12+k*.33,.329,.046,.33)
+ let basket=group(g,3.01,.066,5.59);box(basket,caramel,0,.218,0,.722,.438,.552);for(let j=0;j<5;j++)box(basket,wood,0,j*.09+.044,0,.732,.019,.561);shape(basket,ring,oak,0,.393,0,.284,.361,.092);
+ block(x+3.01,z+5.59,.73,.56)
+}
+for(let [i,v] of hamlets.entries()){
+ v.index=i;let {x,z}=v,o=v.o=group(scene,x,0,z),g=v.g=group(o);
+ if(i===2)meadowMill(v);else bakeShop(v,i);
+ if(i!==2){
+ for(let j=-5;j<=5;j++)for(let k=0;k<7;k++){
+ let a=j*1.006+k%2*.5,b=2.49+k*.694;
+ if(i&&a>3.74)continue;box(g,pick([0xd6b489,0xcda880,0xe1bb93,0xdcb98a]),a,-.06,b,.994,.126,.683)}
+ for(let s of [-1,1]){cyl(g,umber,s*4.74,2.28,3.62,.078,4.56);ball(g,honey,s*4.74,4.58,3.62,.129);block(x+s*4.74,z+3.62,.176,.176)}
+ bunting(g,0,4.48,3.62,9.48)
+ }
+ batch(g);
+ v.door=[x,z+4.13];v.spot=[x-1.247,z+6.32];v.shrub=shade(o,0,2.26,9.33,3.72,.013);
+}
+
+
+const ridgeTrees=group(scene);
+for(let j=0;j<93;j++){
+ let a=j*2.4,r=53+2*cos(j),x=r*sin(a),z=r*cos(a);
+ for(let k=0;k<2;k++){let s=1.3+1.21*sin(j*2.3+k)**2;
+ shape(ridgeTrees,sphere,[0x54825e,0x638d54,0x457850,0x67965e][j%4],x+sin(k*3+j)*2,.9,z+k,s,s*(1.26+.2*k),s)}
+}
+batch(ridgeTrees,false)
+for(let v of hamlets){
+ let o=v.o,acc=group(o);
+ if(v.index!==2){
+ for(let a of [-1,1]){
+ for(let j=0;j<4;j++){let x=a*(3.74+.63*j),z=-.67+.55*cos(j);
+ if(v.index===1&&a===1)continue;
+ let col=[0x336d40,0x548837,0x7eaa3a,0x699f44][j];
+ bush(acc,x,.27,z,1.35,col);bush(acc,x,1.26,z,1.11,col);
+ for(let k=0;k<12;k++)ball(acc,k%2?0xff7573:0xffae89,x+.48*cos(k),1.4+.48*sin(k*1.43),z+.887,.12)}
+ for(let j=0;j<3;j++){let x=a*(3.28+j*.21),y=3.527-j*.447;
+ line(acc,green[0],[a*3.48,3.83,2.39],[x,y,2.46],.024);
+ for(let k=0;k<6;k++){let t=k/5;ball(acc,green[k%4],mix(a*3.48,x,t)+.087*cos(k*4),mix(3.83,y,t),2.52,.092,.146,.069).rotation.z=sin(k)*.76}}
+ }
+ for(let x of [-2.006,2.006]){
+ let film=shape(o,plane,new T.MeshBasicMaterial({color:0xffb952,opacity:.32,transparent:true,depthWrite:false}),x,1.82,2.29,1.612,1.53,1);film.castShadow=false
+ }
+ }
+ batch(acc,false)
+}
+
+// Distinct characters with separate joints, expression and accessories.
+function makeFriend(i,v){
+ let [x,z]=v.door,g=v.npc=group(scene,x,.012,z),body=v.body=group(g),h=v.head=group(body,0,1.3,0);
+ const fur=[0xfff0d7,0xba703e,0xffd24b][i],coat=[0xe47380,0x43788a,0x338470][i],arms=v.arms=[],eyes=v.eyes=[];
+ v.shadow=shade(g,0,0,1.93,1.44,.008);block(x,z,1.28,1.09);
+ blob(body,coat,0,.561,0,.444,.496,.366,0,18);
+ blob(body,i===2?0x317067:linen,0,.499,.125,.391,.38,.294,0,18);
+ blob(h,fur,0,0,0,.596,.514,.508,0,28);
+ for(let s of [-1,1]){
+ blob(body,i===2?0xf8812a:fur,s*.223,.137,.063,.17,.144,.228,0,14);
+ let a=group(body,s*.377,.816,0);arms.push(a);
+ blob(a,coat,.037*s,-.113,0,.149,.213,.162,.29*s,14);
+ blob(a,fur,.087*s,-.304,.027,.136,.168,.135,.223*s,14);fuse(a);
+ blob(body,coat,s*.208,.814,.263,.054,.21,.048,s*.269,14);
+ blob(body,honey,s*.212,.711,.336,.039,.037,.021,0,10);
+ let e=group(h,s*.223,.036,.462);eyes.push(e);
+ blob(e,0x301c19,0,0,0,.045,.066,.037,0,14,1);blob(e,white,.009,.023,.032,.013,.013,.009,0,9,2);fuse(e);
+ blob(h,0xff9982,s*.332,-.063,.414,.081,.038,.019,0,12).rotation.y=s*.66;
+ if(!i){blob(h,fur,s*.25,.609,-.043,.152,.404,.119,-s*.208,20);blob(h,0xffb0a9,s*.264,.672,.045,.083,.261,.048,-s*.2,14)}
+ if(i===1){blob(h,fur,s*.442,.337,0,.174,.177,.118,0,17);blob(h,0x783c25,s*.457,.348,.09,.089,.092,.04,0,12)}
+ if(i!==2){blob(h,i===1?0xf8dba6:white,s*.066,-.129,.471,.131,.119,.074,0,14);
+ curve(h,soil,[[0,-.106,.553],[s*.049,-.158,.546],[s*.096,-.129,.546]],.008)}
+ }
+ blob(h,i===2?0xff8524:i?0x46241f:0xc96054,0,-.086,.543,i===2?.183:.066,i===2?.088:.049,i===2?.142:.047,0,18);
+ if(!i){
+ for(let j=0;j<6;j++)blob(h,0xff9473,.348+sin(j*pi/3)*.112,.386+cos(j*pi/3)*.112,.257,.069,.083,.051,0,10);
+ blob(h,honey,.348,.386,.301,.079,.081,.053,0,12);
+ blob(body,linen,0,.509,-.383,.171,.143,.151,0,14);
+ for(let s of [-1,1])blob(body,pine,s*.08,.867,.34,.12,.061,.048,.29*s,12)
+ }else if(i===1){
+ blob(h,linen,0,.451,0,.411,.208,.391,0,18);
+ for(let j=-1;j<=1;j++)blob(h,white,j*.258,.63-.031*abs(j),0,.241,.212,.357,0,16);
+ blob(h,rouge,0,.407,0,.426,.053,.398,0,20);
+ for(let s of [-1,1])blob(body,rouge,s*.11,.855,.33,.138,.074,.065,.201*s,12)
+ }else{
+ blob(h,pine,0,.419,-.046,.522,.171,.48,0,20);blob(h,0x21584f,0,.337,.323,.467,.04,.293,0,18);blob(h,honey,0,.438,.433,.098,.081,.024,0,14);
+ line(body,umber,[-.264,.919,.302],[.349,.394,.346],.079,true);box(body,0xbb682b,.265,.456,.338,.44,.329,.152);box(body,caramel,.265,.526,.42,.45,.171,.047);ball(body,honey,.271,.464,.463,.046);
+ line(h,0xbd5b19,[-.143,-.115,.626],[.143,-.115,.626],.011)
+ }
+ fuse(h);fuse(body);v.hi=-10;v.index=i
+}
+hamlets.forEach((v,i)=>makeFriend(i,v))
+function villageFrame(){
+ let p=pos(),c=cam.position;vines.visible=panels[0].visible&&inside(p.x,p.z);
+ for(let v of hamlets){
+ let [x,z]=v.door,d=dist(p,x,z),inView=!preview&&d<(inside(p.x,p.z)?11:compactView?15:23);
+ let ax=c.x-p.x,az=c.z-p.z,u=clamp(((v.x-p.x)*ax+(v.z-p.z)*az)/(ax*ax+az*az+.001),0,1);
+ let blocked=u>.01&&abs(p.x+u*ax-v.x)<3.88&&abs(p.z+u*az-v.z)<3.81&&u*c.y<6.86;
+ v.o.visible=inView&&!blocked;v.npc.visible=inView&&d<14&&!blocked;
+ if(!inView)continue;
+ if(v.wheel)v.wheel.rotation.z=now*(v.index===1?-.54:.29)+.54;
+ let k=v.index,n=now+k*1.41,near=d<4.2;
+ if(near&&!v.was)v.hi=now;v.was=near;
+ let phase=clamp((now-v.hi)/2.14,0,1),wave=sin(phase*pi);
+ let a=near?atan2(p.x-x,p.z-z)*.64:.24*sin(n);
+ v.npc.rotation.y+=atan2(sin(a-v.npc.rotation.y),cos(a-v.npc.rotation.y))*.115;
+ v.head.rotation.z=.048*sin(n*1.84)+.098*wave;v.head.rotation.x=-.06+.071*cos(n*2.9);
+ v.body.position.y=.018*sin(n*3)+.112*wave*abs(sin(n*5));v.arms[1].rotation.x=-wave*1.28;
+ v.arms[1].rotation.z=.09+wave*(1.9+.43*sin(n*13));v.arms[0].rotation.x=-.24-.21*sin(n*2.1);
+ for(let e of v.eyes)e.scale.y=sin(n*1.679)>.994?.083:1;
+ }}
+function addFriends(){
+ hamlets.forEach((v,j)=>{add(...v.door,'和'+v.name+'说话',()=>talk(j),2.42,3.06,'',-5)})
+}
+function friendLabels(){
+ if(preview||ride||act||build>=0||gesture?.kind==='dance'||gesture?.kind==='bubbles')return;
+ for(let v of hamlets){
+ let [x,z]=v.door,d=dist(pos(),x,z);if(d>11||!v.npc.visible||!v.o.visible&&pos().z<v.z+2.7)continue;
+ if($('veil').classList.contains('speaking'))continue;let t=project(x,v.index===0?2.637:2.35,z);if(!t||t[1]<40)continue;
+ let [u,y]=t;let b=L.route===v.index;
+ ctx.save();ctx.translate(u,y);ctx.fillStyle=b?'#ffcd68':'#204c43ec';ctx.strokeStyle='#fffae5';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-38,-17,76,29,14);ctx.fill();ctx.stroke();
+ ctx.fillStyle=b?'#67311d':'#fffad9';ctx.font='bold 14px Microsoft Yahei';ctx.textAlign='center';ctx.fillText(v.name+(b?'  !':''),0,2);ctx.restore()
+ }}
+function gotoFriend(j){
+ if(act||nightfall)return;
+ if(intro)startGame();closeMenu();cancelBuild();gesture=null;afterCook=null;
+ let v=hamlets[j];travel(...v.spot,0);pitch=j===2?.158:.183;zoom=j===2?11.2:9.78;
+ other().root.position.set(v.x+1.247,.021,v.z+6.32);other().angle=other().root.rotation.y=-.31;player().angle=player().root.rotation.y=.27;v.hi=now;refresh();selectPOI();
+ ding(2);$('toast').className='';follow.copy(pos())
+}
+function nextStop(){gotoFriend(L.route%3)}
+const routeNames=['一束小雏菊','两只蜂蜜面包','风车下的回信'];
+function neighbors(){
+ let t=L.route,who=hamlets[t%3];modal('邻里手账',`<div class="trip"><small>花香来信　 ·　 ${min(t,3)} / 3</small><h3>${['去花铺找棉棉','把花束送到面包坊','把面包送给青豆','花香来信已完成'][t]}</h3><span>${['帮三位邻居捎点东西，收到一份双人礼物。','背篓里有一束雏菊。麦叔正在河边等。','邮差还没来得及吃早饭。去风车下找他吧。','已经收到泡泡棒，随时都能和伙伴一起吹泡泡。'][t]}</span></div><div class="visits">${hamlets.map((v,j)=>`<button style="--t:${v.tone};--i:${v.ink}" onclick="gotoFriend(${j})"><small>0${j+1}　${v.role} · ${v.name}</small><b>${v.place}</b><span>${L.hello[j]===L.date?'今天见过了':'去拜访'}　→</span></button>`).join('')}</div>`+(t===3?btn('和伙伴吹泡泡',"duet('bubbles')",'accent'):btn('去找'+who.name,'nextStop()','accent'))+btn('双人互动','palMenu()')+btn('回家','goHome()','light'))
+}
+function talk(j,answer=false){
+ let v=hamlets[j],first=L.hello[j]!==L.date,available=L.route===j,got=L.route>j;
+ if(first){L.hello[j]=L.date;L.cash+=3;lifeHud();save();ding(2)}
+ let lines=[
+ ['你来得刚好！麦叔的面包出炉了，我想给他的橱窗添一束小雏菊。','趁着太阳好，我把花籽晒在了窗台上。明天再来，我留一点给你。','雨点把花都压弯了，等天一晴就能抬起头。'],
+ ['花要放在朝阳的窗边。正好，能帮我送两只面包给风车下的青豆吗？','水轮一转，磨盘就有了节奏。今天的新面包，听着水声就烤好了。','雨天的面团醒得慢。再坐一会儿，等第一炉。'],
+ ['肚子都叫了一上午了！这一对泡泡棒送给你们，跑到花田里试试吧。','我给风车写过信。它转了好几圈，算是回了好几个好。','雨天送信，我把最重要的那封藏在帽子里。']];
+ let side=['想把花带回家？来我这里挑些种子吧。','今天试试柿子脆萝卜，甜柿切得薄些，和萝卜一起腌。','谁先跑到桥头，谁就选今天去哪里。你们商量好了吗？'];
+ let reply=answer?side[j]:lines[j][available?0:rainy()?2:1];
+ let tag=first?'今日问候　+3 柿币':got?'已帮忙　✓':'第 '+L.date+' 天';
+ let action=available&&!answer?btn(['接过花束','送花，接过面包','送面包，收下泡泡棒'][j],'deliver('+j+')','accent'):'';
+ modal(v.name,`<div class="talk" style="--i:${v.ink}"><small>${v.place}　/　${v.role}　　 ${tag}</small><p>“${reply}”</p></div>`+action+(answer?btn(['逛集市','看看菜谱','双人互动'][j],['market()','kitchen()','palMenu()'][j]):btn(['想在家种花','晚饭做什么？','今天去哪玩？'][j],'talk('+j+',true)'))+btn('邻里手账','neighbors()','light')+btn('挥手告别','byeFriend('+j+')','light'));
+ $('veil').classList.add('speaking');
+ if(!answer&&dist(pos(),...v.door)<3.15){
+ let p=pos();player().angle=atan2(v.x-p.x,v.door[1]-p.z);
+ let q=other().root.position;other().angle=atan2(v.x-q.x,v.door[1]-q.z);
+ }
+}
+function byeFriend(j){
+ closeMenu();let v=hamlets[j];v.hi=now;perform('wave',1.64,...v.door);ding(2)
+}
+function deliver(j){
+ if(j!==L.route||dist(pos(),...hamlets[j].door)>3.15)return;
+ let v=hamlets[j];L.route++;L.friend++;L.cash+=[6,9,15][j];v.hi=now;
+ closeMenu();perform('parcel',2.24,...v.door,j);
+ burst(...v.door);updateLife(['收下雏菊啦，下一站去水车面包坊。','面包还热着，快去风车花田！','收到双人泡泡棒！在「双人」里试试吧。'][j]);ding(4);
+}
+function visitText(){
+ let n=L.route;
+ $('neighbor').innerHTML=icon('pin')+'<span>'+['串门 · 石桥花铺','送花 · 水车面包坊','送餐 · 风车花田','邻里手账　✓'][n]+'</span><kbd>N</kbd>'
+}
+function palMenu(){
+ let friend=names[1-S.active];
+ modal('和'+friend+'在一起',`<div class="trip"><small>默契　♡ ${L.friend}　 ·　 第 ${L.date} 天</small><h3>${['一起转一圈吧！','今天换你领舞，好吗？','趁着花还开着，我们去拍张照吧。'][L.date%3]}</h3>每天第一次共舞增加 2 点默契。默契达到 8 点，伙伴会帮忙浇地。</div>`+btn('双人转圈舞',"duet('dance')",'accent')+(L.route===3?btn('一起吹泡泡',"duet('bubbles')"):btn('去领双人泡泡棒','neighbors()'))+btn('靠在一起','pairPose()')+btn('聊聊天',L.met?"closeMenu();perform('chat',2);toast(notes[today()])":'chatPal()','light')+btn('送礼与做饭','kitchen()','light')+btn('一起拍照','closeMenu();shot()','light'))
+}
+prop('daisy',o=>{for(let j=-1;j<2;j++){line(o,pine,[0,0,0],[j*.144,.382,.018],.014);for(let i=0;i<6;i++)ball(o,cream,j*.144+.061*sin(i*pi/3),.382+.061*cos(i*pi/3),.02,.051);ball(o,honey,j*.144,.382,.052,.049)}shape(o,cone,0xffb190,0,.094,0,.172,.34,.126).rotation.z=pi});
+prop('bread',o=>{box(o,oak,0,0,0,.44,.216,.33);for(let i of [-1,1])soft(o,0xf5b455,i*.095,.172,0,.096,.134,.172)})
+for(let j=0;j<2;j++)prop('wand'+j,o=>{line(o,0xffaa33,[0,0,0],[.099,.28,.053],.024);shape(o,ring,j?0xff88a2:0x74dadd,.13,.376,.05,.106)})
+const globes=Array.from({length:21},(_,j)=>{
+ let o=shape(heldRoot,smooth,new T.MeshPhongMaterial({transparent:true,opacity:.42,color:[0xffabc8,0x72e7ec,0xfff0b5][j%3],shininess:98,specular:0xffffff,depthWrite:false}),0,0,0,.1);
+ o.castShadow=false;return o});
+function duet(kind){
+ if(kind==='bubbles'&&L.route<3)return neighbors();
+ closeMenu();cancelBuild();if(ride)leaveSwing();auto=null;fishAt=0;
+ let p=pos(),q=other().root.position,angle=yaw,mid;
+ // Only stage the dance when both swept foot paths are clear.
+ for(let radius of [0,.5,1,1.5,2,2.5,3]){
+ for(let j=0;j<(radius?12:1);j++){
+ let x=(p.x+q.x)/2+radius*cos(j*pi/6),z=(p.z+q.z)/2+radius*sin(j*pi/6);
+ if(!free(x,z))continue;
+ let ok=true;for(let i=0;i<24;i++)if(!free(x+1.06*cos(i*pi/12),z+1.06*sin(i*pi/12))){ok=false;break}
+ if(ok){mid=new V(x,0,z);break}}
+ if(mid)break}
+ if(!mid){toast('这里太窄啦，去空地上一起来玩吧。');return}
+ for(let i=0;i<2;i++){let a=actors[i];a.root.position.set(mid.x+(i?1:-1)*cos(angle),.035,mid.z-(i?1:-1)*sin(angle));a.angle=a.root.rotation.y=angle}
+ let gain=kind==='dance'&&L.danced!==L.date;
+ if(gain){L.danced=L.date;L.friend+=2}perform(kind,kind==='dance'?5.2:9.6);Object.assign(gesture,{mid,angle,view:[pitch,zoom]});pitch=.16;zoom=6.9;
+ if(kind==='bubbles'){gesture.popped=[];toast('点破 5 个泡泡，赢得 5 枚柿币！')}if(gain)toast('第一次共舞　♡ 默契 +2');ding(3);save()
+}
+function popBubble(e){
+ if(gesture?.kind!=='bubbles')return false;
+ let hit=-1,nearest=Infinity;
+ globes.forEach((g,j)=>{
+ if(!g.visible)return;
+ let v=project(...g.position.toArray());if(!v)return;
+ let r=max(21,g.scale.x*H*1.48/g.position.distanceTo(cam.position)),d=hypot(v[0]-e.clientX,v[1]-e.clientY);
+ if(d<r&&d<nearest){hit=j;nearest=d}
+ });
+ if(hit<0)return true;
+ let b=globes[hit];gesture.popped.push(hit);b.visible=false;
+ let count=gesture.popped.length;note(467*2**((count%8)/8),.22,.101);let p=b.position;
+ for(let j=0;j<10;j++)confetti.push({x:p.x,y:p.y,z:p.z,dx:1.75*sin(j*.628),dy:1.75*cos(j*.628),dz:0,c:j%2?'#ffffff':'#fde3ab',life:.49});
+ if(count===5){L.cash+=5;ding(4);updateLife('两个人的泡泡雨　+5 柿币')}else if(count<5)toast('点破泡泡　'+count+' / 5');
+ return true
+}
+function cancelDuet(){
+ if(!gesture?.mid)return;
+ [pitch,zoom]=gesture.view;gesture=null
+}
+function pairMotion(g,t,s){
+ let {kind,angle,mid}=g,dance=kind==='dance',u=smoothStep(t,.12,.88),a=angle+(dance?.208*sin(u*tau):0);
+ if(!mid)return;
+ for(let i=0;i<2;i++){
+ let m=actors[i],d=i?1:-1;
+ if(dance){
+ m.angle=m.root.rotation.y=a-d*(1.16*smoothStep(s,.04,.59)+tau*smoothStep(t,.29,.71));
+ m.body.position.y=.155*abs(sin(t*pi*10));m.body.rotation.z=d*.106*sin(t*8*pi);
+ m.head.rotation.z=.146*sin(t*12*pi);m.mouth.visible=s>.34;
+ m.arms[i].rotation.x=-1.52*s-.41*sin(t*16*pi);m.arms[1-i].rotation.x=-1.48*s;
+ for(let j of [0,1])m.legs[j].rotation.x=(j?1:-1)*.471*sin(t*pi*10)
+ }else{
+ m.angle=angle+.155*sin(t*7+i);m.arms[1].rotation.x=-1.33-.58*sin(t*9+i);m.head.rotation.x=-.141-.133*s;m.mouth.visible=true;
+ let w=grip(m,'wand'+i,1);w.rotation.z=.51;w.position.x+=.012*cos(angle);w.position.z-=.012*sin(angle);
+ }}
+ if(!dance)globes.forEach((b,j)=>{
+ let f=t*1.8-j*.055;if(f<0||f>.69)return;if(g.popped?.includes(j))return;let d=j%2?1:-1;b.visible=true;
+ let x=d+.71+sin(f*6+j)*f*2,z=.601+1.4*f;
+ b.position.set(mid.x+x*cos(angle)+z*sin(angle),1.18+f*(3.3+j%3)+.152*cos(j*2.1+f*3),mid.z-x*sin(angle)+z*cos(angle));b.scale.setScalar((.092+.048*(j%4))*sin(f*pi/.69))})
+}
+function duetStep(){
+ if(!gesture?.mid)return false;
+ let {kind,start,len,mid,angle}=gesture,t=(now-start)/len;
+ if(t>=1){if(kind==='bubbles'&&gesture.popped?.length<5)toast('点破了 '+gesture.popped.length+' 个泡泡，再来一轮吧。');cancelDuet();return false}
+ let a=angle+(kind==='dance'?.208*sin(smoothStep(t,.12,.88)*tau):0);
+ actors.forEach((m,j)=>{m.root.position.set(mid.x+(j?1:-1)*cos(a),0,mid.z-(j?1:-1)*sin(a))});return true
+}
+document.body.insertAdjacentHTML('beforeend',`<style>
+#neighbor{display:flex;gap:8px;align-items:center;background:linear-gradient(115deg,#98432d,#b95730);color:#fff7d9;border:2px solid #fff6cf;border-radius:22px;box-shadow:0 4px 12px #362a2140;padding:9px 16px;font-weight:700;letter-spacing:1px}
+#neighbor svg{width:18px;height:18px}#neighbor kbd{background:#ffdf98;color:#883e24}
+#titleScene .stroll{pointer-events:all;color:#fff4d2;border-bottom:1px solid #ffe4a3;padding:6px 0;margin-left:2vw;letter-spacing:2px;font-weight:600;text-shadow:0 2px 6px #352415}
+#veil.speaking{background:linear-gradient(0deg,#172e2da6,transparent 58%);backdrop-filter:none;align-items:end;padding-bottom:4vh}
+#veil.speaking .sheet{width:min(710px,94%);padding:19px 28px;border-radius:23px}
+#veil.speaking h1{font-size:21px;margin:0 0 4px}body:has(.speaking) #hud{visibility:hidden}
+.trip{background:linear-gradient(112deg,#244c45,#477864);color:#fff4ce;font-size:14px;line-height:1.55;border-radius:18px;padding:17px 21px;margin:10px 0 15px}
+.trip h3{margin:5px 0;font-size:19px;color:white}.trip small{color:#ffda8b;font-size:13px}.talk small{color:var(--i);font-size:13px}.talk p{color:#553623;font-weight:600;font-size:16px;margin:6px 0}
+.visits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
+.visits button{background:var(--t);color:var(--i);padding:18px 12px;border-radius:15px;align-items:flex-start;flex-direction:column;gap:8px}.visits b{font-size:18px}.visits span{font-size:12px}
+@media (max-width:620px){#titleScene .stroll{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);margin:0}.visits{grid-template-columns:1fr}.visits button{flex-direction:row;align-items:center;padding:11px 9px;justify-content:space-between}.visits b{font-size:15px}.visits small{font-size:11px}#neighbor kbd{display:none}#veil.speaking .sheet{padding:16px}}
+@media(max-height:500px){#neighbor{padding:6px 11px}#veil.speaking .sheet{padding:10px 16px}#veil.speaking h1{font-size:16px}.talk p{font-size:13px}.talk small{display:none}}
+</style>`);
+$('left').insertAdjacentHTML('beforeend','<button id="neighbor" onclick="neighbors()"></button>');
+$('enter').insertAdjacentHTML('afterend','<button class="stroll" onclick="nextStop()">去村里串门　↗</button>');
+visitText();
+
+
 let drag=null;
 addEventListener('keydown',e=>{
 if(nightfall)return;let k=e.code;if(k==='Tab'||k==='Space'||k.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;audio()
@@ -1205,20 +1611,20 @@ if(intro){if(k==="Enter"||k==="Space"){e.preventDefault();startGame()}return}
 if(!paused&&k==="Enter"){e.preventDefault();interact();return}
 if(k==='Escape'){if(paused)closeMenu();else if(preview)togglePreview();else if(build>=0)cancelBuild();else if(!act)help();return}
 if(paused)return;if(k==='F3'){e.preventDefault();$('fps').hidden=!$('fps').hidden;return}
-if(!preview&&!act&&/^Digit[1-5]$/.test(k)){cancelBuild();[gardenMenu,market,kitchen,letter,sleepMenu][+k.slice(-1)-1]();return}
-if(k==='KeyC'&&!act&&!preview)return changeLook();if(k==='KeyP')return shot();
+if(!preview&&!act&&/^Digit[1-6]$/.test(k)){cancelBuild();[gardenMenu,market,kitchen,letter,sleepMenu,palMenu][+k.slice(-1)-1]();return}
+if(k==='KeyC'&&!act&&!preview){cancelDuet();return changeLook()}if(k==='KeyP')return shot();
 if(k==='KeyR'){yaw=.09;pitch=.318;zoom=9.57}
 if(preview)return;keys[k]=true;
 if(act)return;
 if(build>=0){if(k==='KeyQ')rot+=pi/4;if(k==='KeyE')place();return}
-if(k==='KeyE')interact();if(k==='Tab')swap();if(k==='KeyB')workshop();if(k==='KeyM')openMap();if(k==='KeyJ')journal();if(k==='KeyH')goHome();
+if(k==='KeyF')palMenu();if(k==='KeyN')neighbors();if(k==='KeyE')interact();if(k==='Tab')swap();if(k==='KeyB')workshop();if(k==='KeyM')openMap();if(k==='KeyJ')journal();if(k==='KeyH')goHome();
 if(k==='Space'&&!ride&&!player().hop){player().hop=.45;note(392,.19)}
 })
 onkeyup=e=>delete keys[e.code];onblur=()=>{keys={};drag=null};addEventListener('pagehide',()=>{if(!preview)save()})
 addEventListener('pointerdown',audio);
 $('world').onpointerdown=e=>{drag=[e.clientX,e.clientY,false];$('world').setPointerCapture(e.pointerId)}
 $('world').onpointermove=e=>{if(!drag||intro)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(abs(dx)+abs(dy)>2||drag[2]){yaw-=dx*.006;pitch=clamp(pitch+dy*.004,.125,1.22);drag=[e.clientX,e.clientY,true]}}
-$('world').onpointerup=e=>{if(drag&&!drag[2]&&!intro&&!preview&&build<0&&!act){let ray=new T.Raycaster(),p=new V();ray.setFromCamera({x:e.clientX/W*2-1,y:1-e.clientY/H*2},cam);if(ray.ray.intersectPlane(new T.Plane(Y,0),p)&&free(p.x,p.z))auto={x:p.x,z:p.z,time:now}}drag=null}
+$('world').onpointerup=e=>{if(drag&&!drag[2]&&popBubble(e)){drag=null;return}if(drag&&!drag[2]&&!intro&&!preview&&build<0&&!act){let ray=new T.Raycaster(),p=new V();ray.setFromCamera({x:e.clientX/W*2-1,y:1-e.clientY/H*2},cam);if(ray.ray.intersectPlane(new T.Plane(Y,0),p)&&free(p.x,p.z))auto={x:p.x,z:p.z,time:now}}drag=null}
 $('world').oncontextmenu=e=>e.preventDefault();$('world').onwheel=e=>zoom=clamp(zoom*Math.exp(e.deltaY*.0009),4.3,17);
 const amb=[new T.PointLight(0xff9f40,9,7),new T.PointLight(0xffc362,12,7),new T.PointLight(0xff963a,9,8)];
 amb.forEach((v,i)=>put(scene,v,...[[-3,2.4,-2.14],[5.3,2.51,-6.17],[7.24,2.31,1.43]][i]))
@@ -1240,7 +1646,7 @@ let look=new V();
 function camera(dt){
 let p=pos();follow.lerp(p,1-Math.exp(-dt*8.6));let z=zoom*max(1,min(1.47,1.52/cam.aspect));
 if(cam.aspect<.83)z=clamp(z,8.5,12.7);let offset=(preview?1.86:ride?0:1.09)*clamp((z-4.4)/4.3,0,1),side=ride?-3-follow.x:clamp((other().root.position.x-p.x)*.42,-.75,.75);look.set(follow.x+side-offset*sin(yaw),1.19+.44*clamp((z-4.5)/4,0,1),follow.z-offset*cos(yaw));
-if(!intro&&!preview&&p.x>2.3&&p.x<7.75&&p.z>3.44&&p.z<7.38)look.y-=.593;cam.position.set(look.x+z*cos(pitch)*sin(yaw),look.y+z*sin(pitch),look.z+z*cos(pitch)*cos(yaw));if(intro)titleCam();cam.lookAt(look);cam.updateMatrixWorld();sky.position.copy(cam.position)
+if(!intro&&!preview&&p.x>2.3&&p.x<7.75&&p.z>3.44&&p.z<7.38)look.y-=.593;if(!preview){let v=hamlets.find(v=>dist(p,...v.door)<3.42);if(v){look.x+=.203*(v.x-look.x);look.y+=smoothStep(3.42-dist(p,...v.door),0,1.08)*(v.index===2?.935:.326)}}if(gesture?.mid){look.copy(gesture.mid);look.y=1.22}cam.position.set(look.x+z*cos(pitch)*sin(yaw),look.y+z*sin(pitch),look.z+z*cos(pitch)*cos(yaw));if(intro)titleCam();cam.lookAt(look);cam.updateMatrixWorld();sky.position.copy(cam.position)
 let c=cam.position;
 panels.forEach((o,i)=>{let horiz=i<2||i===4,w=horiz?o.position.z:o.position.x,X=horiz?c.z:c.x,Z=horiz?p.z:p.x;let q=(w-Z)/(X-Z);o.visible=!(q>0&&q<1.17&&p.y+(c.y-p.y)*q<3.96)})
 if(preview)panels[4].visible=false;gate.visible=panels[0].visible;wing.visible=panels[3].visible&&!(c.x>8&&p.x<9)||p.x>13.7&&c.x>=13.7;hideBlockers(p,c);
@@ -1251,11 +1657,11 @@ function marker(x,y,r,active,key){
 ctx.save();ctx.translate(x,y);ctx.shadowBlur=6;ctx.shadowColor='#43230983';ctx.fillStyle=active?'#ffb229':key?'#ffcc42':'#4f9564';ctx.strokeStyle='#fffef2';ctx.lineWidth=2.6;ctx.beginPath();ctx.roundRect(-r*.76,-r*.76,r*1.52,r*1.52,4);ctx.rotate(pi/4);ctx.beginPath();ctx.roundRect(-r*.76,-r*.76,r*1.52,r*1.52,4);ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.fillRect(-r*.256,-r*.25,r*.51,r*.51);ctx.restore()}
 function ui(dt){
 ctx.clearRect(0,0,W,H);let p=pos(),v=project(p.x,(player().girl?2.36:2.535)+sin(now*3)*.058,p.z);
-if(v&&!preview&&!ride&&gesture?.kind!=="together"){ctx.save();ctx.translate(...v);ctx.fillStyle='#ffae28';ctx.strokeStyle='#fffce7';ctx.lineWidth=2.8;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(-10,-5);ctx.lineTo(0,5);ctx.lineTo(10,-5);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
+if(v&&!preview&&!ride&&!gesture?.mid&&gesture?.kind!=="together"){ctx.save();ctx.translate(...v);ctx.fillStyle='#ffae28';ctx.strokeStyle='#fffce7';ctx.lineWidth=2.8;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(-10,-5);ctx.lineTo(0,5);ctx.lineTo(10,-5);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
 let together=gesture?.kind==="together",target=null,mind=1e3;
-if(!together&&!preview&&!ride&&build<0)for(let item of poi){
-let {x,z,y,key}=item,d=dist(p,x,z);if(!key&&d>(item.idx>=0?3.5:8.6))continue;
-let t=project(x,y+.093*sin(now*3+x),z);if(key&&d<mind){mind=d;target=item}
+if(!gesture?.mid&&!together&&!preview&&!ride&&build<0)for(let item of poi){
+if(item.idx===-5)continue;let {x,z,y,key}=item,d=dist(p,x,z);if(!key&&d>(item.idx>=0?3.5:8.6))continue;
+if(hamlets.some(v=>dist(p,...v.door)<3.05)&&dist(p,x,z)>4)continue;let t=project(x,y+.093*sin(now*3+x),z);if(key&&d<mind){mind=d;target=item}
 if(!t||t[1]>H-54||t[0]<10||t[0]>W-10||d<1.15||act&&item.idx===act.i)continue;
 marker(...t,item===near?16:key?13:10,item===near,key)}
 if(target&&!act&&!near){let {x,y,z}=target,u=project(x,y,z);
@@ -1263,8 +1669,8 @@ if(!u||u[0]<34||u[0]>W-34||u[1]>H-63||u[1]<40){let a=atan2((z-p.z)*cos(yaw)+(x-p
 for(let a of confetti){a.life-=dt;a.x+=dt*a.dx;a.z+=dt*a.dz;a.y+=a.dy*dt;a.dy-=dt*10;let u=project(a.x,a.y,a.z);if(u){ctx.fillStyle=a.c;ctx.fillRect(...u,7*a.life,8*a.life)}}
 confetti=confetti.filter(a=>a.life>0&&a.y>0);
 let action=$('action'),msg=build>=0?'放置'+furn[build]:act?act.title+'　'+floor(100*clamp((now-act.start)/act.length,0,1))+'%':fishAt?(now>=fishAt?'咬钩了！快收竿':'等待鱼上钩…'):ride?'离开秋千':near?.title||'';
-action.hidden=preview||together||!!(gesture&&["seed","water","cook","gift","fish"].includes(gesture.kind))||!msg;if(action.dataset.text!==msg){action.dataset.text=msg;action.innerHTML='<kbd>E</kbd>'+msg}
-let loc=inside(p.x,p.z)?'柿子小院':p.x>=25?'溪东草甸':p.x>16?'双溪河':p.z>13?'稻香田':p.z< -9?'石桥村':p.x< -13?'甜柿林':'山间小路';
+action.hidden=preview||!!gesture?.mid||together||!!(gesture&&["seed","water","cook","gift","fish"].includes(gesture.kind))||!msg;if(action.dataset.text!==msg){action.dataset.text=msg;action.innerHTML='<kbd>E</kbd>'+msg}
+friendLabels();let loc=hamlets.find(v=>dist(p,...v.door)<5.35)?.place||(inside(p.x,p.z)?'露露之家':p.x>=25?'溪东草甸':p.x>16?'双溪河':p.z>13?'稻香田':p.z< -9?'石桥村':p.x< -13?'甜柿林':'山间小路');
 if($('loc').textContent!==loc)$('loc').textContent=loc
 }
 $('fps').hidden=true;let last=performance.now();
@@ -1272,7 +1678,7 @@ function frame(t){
 let dt=clamp((t-last)/1000,0,.08);last=t;
 if(!paused&&!document.hidden){
 now+=dt;music();if(!preview)tick(dt);else{actors.forEach(a=>move(a,0,0,dt));if(swing)swing.rotation.x=.066*sin(now*2)}
-updateTime();camera(dt);animateDetails(dt);performFrame();expressions();trinkets.forEach((s,i)=>{s.rotation.y=now*1.88;s.position.y=1+.13*sin(i+now*2)})
+updateTime();camera(dt);villageFrame();animateDetails(dt);performFrame();expressions();trinkets.forEach((s,i)=>{s.rotation.y=now*1.88;s.position.y=1+.13*sin(i+now*2)})
 stream.uniforms.clock.value=now;stream.uniforms.night.value=night;ui(dt);lifeFX();pace();renderFilm();if(!$('load').hidden)$('load').hidden=true
 }
 requestAnimationFrame(frame)}
